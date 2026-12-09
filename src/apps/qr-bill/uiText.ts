@@ -82,7 +82,7 @@ const it = {
   pages: (n: number) => (n === 1 ? '1 pagina' : `${n} pagine`),
   qrInvalid: 'Il QR-Bill non è ancora valido:',
   qrValid: 'QR-Bill valido — SPC 0200',
-  sampleWarning: 'Dati fittizi di esempio: non pagare.',
+  sampleWarning: 'Dati fittizi di esempio: l’IBAN è il conto di prova della documentazione SIX e non appartiene a nessuna banca, quindi le app bancarie rifiutano questo QR («non può essere elaborata»). Inserisci il tuo IBAN per una fattura vera.',
   zoomFit: 'Adatta',
   errors: {
     ibanMissing: 'Inserisci l’IBAN dell’emittente.',
@@ -180,7 +180,7 @@ const es: UiText = {
   pages: (n: number) => (n === 1 ? '1 página' : `${n} páginas`),
   qrInvalid: 'El QR-Bill todavía no es válido:',
   qrValid: 'QR-Bill válido — SPC 0200',
-  sampleWarning: 'Datos ficticios de ejemplo: no pagar.',
+  sampleWarning: 'Datos ficticios de ejemplo: el IBAN es la cuenta de prueba de la documentación de SIX y no pertenece a ningún banco, así que las apps bancarias rechazan este QR («no se puede procesar»). Pon tu IBAN para una factura real.',
   zoomFit: 'Ajustar',
   errors: {
     ibanMissing: 'Introduce el IBAN del emisor.',
@@ -276,7 +276,7 @@ const en: UiText = {
   pages: (n: number) => (n === 1 ? '1 page' : `${n} pages`),
   qrInvalid: 'The QR-Bill is not valid yet:',
   qrValid: 'Valid QR-Bill — SPC 0200',
-  sampleWarning: 'Fictitious sample data: do not pay.',
+  sampleWarning: 'Fictitious sample data: the IBAN is the test account from the SIX documentation and belongs to no bank, so banking apps reject this QR (“cannot be processed”). Enter your own IBAN for a real invoice.',
   zoomFit: 'Fit',
   errors: {
     ibanMissing: 'Enter the issuer IBAN.',
@@ -372,7 +372,7 @@ const de: UiText = {
   pages: (n: number) => (n === 1 ? '1 Seite' : `${n} Seiten`),
   qrInvalid: 'Die QR-Rechnung ist noch nicht gültig:',
   qrValid: 'Gültige QR-Rechnung — SPC 0200',
-  sampleWarning: 'Fiktive Beispieldaten: nicht bezahlen.',
+  sampleWarning: 'Fiktive Beispieldaten: Die IBAN ist das Testkonto aus der SIX-Dokumentation und gehört zu keiner Bank. Banking-Apps lehnen diesen QR-Code deshalb ab («kann nicht verarbeitet werden»). Für eine echte Rechnung deine IBAN eingeben.',
   zoomFit: 'Einpassen',
   errors: {
     ibanMissing: 'Gib die IBAN des Absenders ein.',
@@ -468,7 +468,7 @@ const fr: UiText = {
   pages: (n: number) => (n === 1 ? '1 page' : `${n} pages`),
   qrInvalid: 'La QR-facture n’est pas encore valide :',
   qrValid: 'QR-facture valide — SPC 0200',
-  sampleWarning: 'Données fictives d’exemple : ne pas payer.',
+  sampleWarning: 'Données fictives d’exemple : l’IBAN est le compte de test de la documentation SIX et n’appartient à aucune banque, les apps bancaires refusent donc ce QR (« ne peut pas être traitée »). Saisis ton IBAN pour une vraie facture.',
   zoomFit: 'Ajuster',
   errors: {
     ibanMissing: 'Saisis l’IBAN de l’émetteur.',
