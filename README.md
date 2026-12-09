@@ -1,14 +1,20 @@
-# root / qr-bill
+# root/
 
-**Preventivi e fatture con Swiss QR-Bill, 100% nel browser.**
+**Strumenti locali, gratuiti e open source.** Nessun cloud, nessun abbonamento, nessun account. I tuoi dati non escono mai dal tuo dispositivo.
 
-**→ Usala ora: [root-local.github.io](https://root-local.github.io)**
-Nessun cloud, nessun abbonamento, nessun account. I tuoi dati non escono mai dal tuo dispositivo.
+**→ [root-local.github.io](https://root-local.github.io)**
 
-`root / qr-bill` è il primo strumento di **root/**, un collettivo aperto che libera gli strumenti di tutti i giorni da abbonamenti, account obbligatori e raccolta di dati nel cloud.
+| Strumento | Cosa fa | Link |
+|---|---|---|
+| **root / qr-bill** | Preventivi e fatture con Swiss QR-Bill | [/qr-bill/](https://root-local.github.io/qr-bill/) |
+| **root / lettere-ch** | Lettere formali svizzere (disdette, affitto, reclami, richieste) in IT / DE / FR / EN | [/lettere/](https://root-local.github.io/lettere/) |
 
-> **ES —** Presupuestos y facturas con Swiss QR-Bill, 100 % en el navegador. Sin nube, sin suscripciones, sin cuentas. Interfaz en IT / DE / FR / EN / ES.
-> **EN —** Quotes and invoices with Swiss QR-Bill, 100% in the browser. No cloud, no subscriptions, no accounts. UI in IT / DE / FR / EN / ES.
+Ogni strumento si installa da solo (pulsante *Installa app*) e funziona anche offline.
+
+**root/** è un collettivo aperto che libera gli strumenti di tutti i giorni da abbonamenti, account obbligatori e raccolta di dati nel cloud.
+
+> **ES —** Herramientas locales, gratuitas y de código abierto. Sin nube, sin suscripciones, sin cuentas. Interfaz en IT / DE / FR / EN / ES.
+> **EN —** Local, free, open-source tools. No cloud, no subscriptions, no accounts. UI in IT / DE / FR / EN / ES.
 
 ---
 
@@ -18,7 +24,7 @@ Nessun cloud, nessun abbonamento, nessun account. I tuoi dati non escono mai dal
 2. **Gratuito e libero.** Codice aperto (MIT). Chiunque può usarlo, copiarlo e migliorarlo.
 3. **Tuo.** I dati restano nel tuo dispositivo. Esporti, importi e cancelli quando vuoi.
 
-## Cosa fa
+## root / qr-bill — cosa fa
 
 | | |
 |---|---|
@@ -32,6 +38,14 @@ Nessun cloud, nessun abbonamento, nessun account. I tuoi dati non escono mai dal
 | **Dati locali** | Profilo emittente, bozza e storico in `localStorage`. Backup JSON, importazione validata, cancellazione totale. |
 | **Installabile** | Pulsante *Installa app*: si aggiunge alla schermata Home o al Dock e funziona anche offline (service worker senza dipendenze). Su iPhone e Safari mostra i passaggi. |
 | **Esempio Ticino** | Una falegnameria fittizia di Caslano con il QR-IBAN di test ufficiale: per provare e scansionare subito. *Non pagare.* |
+
+## root / lettere-ch — cosa fa
+
+- Modelli pronti: disdetta di contratto o abbonamento, disdetta dell'affitto (inquilino), reclamo, richiesta di documenti, lettera libera.
+- Lettera in **italiano, tedesco, francese o inglese**: cambiando lingua, il testo non modificato si traduce da solo.
+- Impaginazione svizzera: indirizzo nella finestra della busta (C5/C6), luogo e data, oggetto in grassetto, spazio per la firma, allegati, dicitura *Raccomandata*.
+- Segnala i campi `[tra parentesi quadre]` ancora da completare.
+- Stampa A4 e PDF vettoriale con lo stesso motore di qr-bill.
 
 ## Avvio rapido
 
@@ -68,34 +82,24 @@ Dettagli e segnalazioni: [SECURITY.md](SECURITY.md).
 ## Struttura
 
 ```
+index.html                   home (catalogo degli strumenti)
+qr-bill/index.html           pagina di root / qr-bill
+lettere/index.html           pagina di root / lettere-ch
+public/<app>/manifest.webmanifest   un manifest per app → installazione separata
 src/
 ├── root/                    ← Design System di root/ (condiviso da tutte le app)
-│   ├── styles.css           token (colori, font, griglia), classi base, regole di stampa A4
-│   ├── i18n.ts              lingue IT/DE/FR/EN/ES e testi comuni (manifesto, footer)
-│   ├── storage.ts           localStorage namespaced, backup, validatori per JSON non fidato
+│   ├── styles.css           token (colori, font, griglia), classi base, stampa A4
+│   ├── i18n.ts              lingue IT/DE/FR/EN/ES e testi comuni
 │   ├── apps.ts              registro degli strumenti e roadmap
-│   └── components/
-│       ├── ui.tsx           Button, TextInput, Select, Segmented, Section, Modal…
-│       └── RootShell.tsx    header "root / app", modale root/, footer privacy
+│   ├── storage.ts           localStorage namespaced, backup, validatori per JSON non fidato
+│   ├── boot.tsx             avvio di una pagina + service worker
+│   ├── sw-template.js       service worker (offline), generato in build
+│   ├── a4/                  motore A4: lista di disegno, metriche, anteprima SVG, PDF, QR
+│   └── components/          RootShell, InstallButton, ui (Button, Field, Modal…)
+├── hub/                     home page
 └── apps/
-    └── qr-bill/
-        ├── QrBillApp.tsx    schermata split: modulo + anteprima A4
-        ├── store.ts         stato, autosalvataggio, backup/import
-        ├── docText.ts       testi del documento (IT/DE/FR/EN, terminologia ufficiale)
-        ├── uiText.ts        testi dell'interfaccia (IT/DE/FR/EN/ES)
-        ├── sample.ts        dati fittizi Ticino
-        ├── components/      ItemsEditor, Preview, PageSvg, DataPanel
-        └── lib/
-            ├── iban.ts      IBAN, QR-IBAN
-            ├── reference.ts QRR (mod 10) e SCOR (ISO 11649)
-            ├── payload.ts   payload Swiss QR Code SPC 0200
-            ├── validate.ts  regole del QR-Bill
-            ├── qr.ts        matrice QR (byte UTF-8, livello M)
-            ├── slip.ts      sezione pagamento + ricevuta (mm)
-            ├── document.ts  impaginazione A4 multi-pagina
-            ├── draw.ts      lista di disegno comune (SVG ⇄ PDF)
-            ├── pdf.ts       esportazione PDF vettoriale (pdf-lib)
-            └── qrbill.test.ts
+    ├── qr-bill/             fatture e preventivi (lib/ = logica pura testata)
+    └── lettere-ch/          lettere formali (templates.ts, lib/letter.ts)
 ```
 
 ## Contribuire

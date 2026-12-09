@@ -41,11 +41,7 @@ export function addDays(iso: string, days: number): string {
   return d.toISOString().slice(0, 10)
 }
 
-export function todayIso(): string {
-  const d = new Date()
-  const off = d.getTimezoneOffset() * 60_000
-  return new Date(d.getTime() - off).toISOString().slice(0, 10)
-}
+export { todayIso } from '@root/date'
 
 export function fileSafe(s: string): string {
   return s.replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'documento'

@@ -1,11 +1,11 @@
 import type { DocText } from '../docText'
 import type { Address, QrBillData } from '../types'
-import type { Op } from './draw'
-import { fitText, textWidthMm, toPdfText, wrapText } from './fonts'
+import type { Op } from '@root/a4/draw'
+import { fitText, textWidthMm, toPdfText, wrapText } from '@root/a4/fonts'
 import { formatSlipAmount } from './format'
 import { formatIban } from './iban'
 import { buildQrPayload } from './payload'
-import { makeQrMatrix } from './qr'
+import { makeQrMatrix } from '@root/a4/qr'
 import { formatQrReference, formatScor } from './reference'
 
 /**

@@ -7,6 +7,8 @@ import type { Dict } from './i18n'
 export interface RootApp {
   slug: string
   status: 'available' | 'planned'
+  /** Folder of the app on the site (available apps only), e.g. 'qr-bill/'. */
+  path?: string
   description: Dict<string>
 }
 
@@ -32,12 +34,25 @@ export const ROOT_APPS: RootApp[] = [
   {
     slug: 'qr-bill',
     status: 'available',
+    path: 'qr-bill/',
     description: {
       it: 'Preventivi e fatture con Swiss QR-Bill',
       de: 'Offerten und Rechnungen mit Swiss QR-Bill',
       fr: 'Devis et factures avec Swiss QR-Bill',
       es: 'Presupuestos y facturas con Swiss QR-Bill',
       en: 'Quotes and invoices with Swiss QR-Bill',
+    },
+  },
+  {
+    slug: 'lettere-ch',
+    status: 'available',
+    path: 'lettere/',
+    description: {
+      it: 'Lettere formali svizzere (disdette, reclami, richieste)',
+      de: 'Formelle Schweizer Briefe (Kündigungen, Reklamationen, Anfragen)',
+      fr: 'Lettres formelles suisses (résiliations, réclamations, demandes)',
+      es: 'Cartas formales suizas (bajas, reclamos, solicitudes)',
+      en: 'Swiss formal letters (cancellations, complaints, requests)',
     },
   },
   {
@@ -49,17 +64,6 @@ export const ROOT_APPS: RootApp[] = [
       fr: 'Archive et remboursements des factures médicales',
       es: 'Archivo y reembolsos de facturas médicas',
       en: 'Medical bills archive and reimbursements',
-    },
-  },
-  {
-    slug: 'lettere-ch',
-    status: 'planned',
-    description: {
-      it: 'Lettere formali svizzere (disdette, reclami, richieste)',
-      de: 'Formelle Schweizer Briefe (Kündigungen, Reklamationen, Anfragen)',
-      fr: 'Lettres formelles suisses (résiliations, réclamations, demandes)',
-      es: 'Cartas formales suizas (bajas, reclamos, solicitudes)',
-      en: 'Swiss formal letters (cancellations, complaints, requests)',
     },
   },
   {

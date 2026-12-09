@@ -45,16 +45,22 @@ npm run build
 
 1. **Apri una issue** "Proposta: root / nome-app" con: problema reale che risolve, chi lo usa, quali abbonamenti o servizi cloud sostituisce, quali dati tratta.
 2. Una volta discussa, aggiungi la voce in [`src/root/apps.ts`](src/root/apps.ts) con `status: 'planned'` (comparirà nella roadmap della modale root/).
-3. Crea la cartella `src/apps/<nome-app>/` seguendo la struttura di `qr-bill`:
+3. Crea la cartella `src/apps/<nome-app>/` seguendo la struttura di `qr-bill` o `lettere-ch`, poi:
+   - una pagina `<cartella>/index.html` (copia `lettere/index.html`) e il suo `public/<cartella>/manifest.webmanifest`;
+   - la pagina in `PAGES` dentro `vite.config.ts`;
+   - `path: '<cartella>/'` e `status: 'available'` in `src/root/apps.ts` (comparirà nella home).
+
+   Struttura dell'app:
    ```
    src/apps/<nome-app>/
+   ├── main.tsx           boot(<NomeApp />, '../')
    ├── <NomeApp>App.tsx   avvolto in <RootShell app="nome-app" …>
    ├── uiText.ts          defineStrings({ it, de, fr, en, es })
    ├── store.ts           storageKey('<nome-app>', …) + parse* per i dati importati
    ├── lib/               logica pura, testabile, senza React
    └── lib/*.test.ts
    ```
-4. Usa **solo** i componenti e i token di `src/root/`. Se ti serve un nuovo componente generico, aggiungilo lì, non dentro l'app.
+4. Usa **solo** i componenti, i token e il motore A4 di `src/root/`. Se ti serve un nuovo componente generico, aggiungilo lì, non dentro l'app.
 5. Logica pura in `lib/` con test Vitest. Formati ufficiali (fatture, lettere, moduli) devono citare la specifica nei commenti.
 
 ## Stile del codice

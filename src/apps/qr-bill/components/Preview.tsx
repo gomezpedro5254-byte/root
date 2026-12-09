@@ -1,8 +1,8 @@
 import { useStrings } from '@root/i18n'
-import type { Page } from '../lib/draw'
+import type { Page } from '@root/a4/draw'
 import type { QrError } from '../lib/validate'
 import { UI_TEXT } from '../uiText'
-import { PageSvg } from './PageSvg'
+import { PageSvg } from '@root/a4/PageSvg'
 
 export function Preview({
   pages,
@@ -56,15 +56,4 @@ export function Preview({
   )
 }
 
-/** Print output: exact A4 vector pages, rendered outside the app layout. */
-export function PrintPages({ pages }: { pages: Page[] }) {
-  return (
-    <div className="root-print-only">
-      {pages.map((p, i) => (
-        <div key={i} className="root-print-page">
-          <PageSvg page={p} label={`${i + 1}`} />
-        </div>
-      ))}
-    </div>
-  )
-}
+export { PrintPages } from '@root/a4/PageSvg'

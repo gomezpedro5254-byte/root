@@ -24,6 +24,11 @@ export function useStrings<T>(dict: Dict<T>): T {
 /** Strings shared by the root/ shell (header, footer, about modal). */
 export const ROOT_STRINGS = defineStrings({
   it: {
+    home: 'Home root/',
+    hubTitle: 'Strumenti locali e gratuiti',
+    hubIntro: 'Strumenti di tutti i giorni, senza account, senza abbonamenti e senza cloud. Scegli quello che ti serve e installalo: funziona anche offline.',
+    open: 'Apri',
+    hubInstallHint: 'Ogni strumento si installa da solo: aprilo e premi «Installa app».',
     install: 'Installa app',
     installTitle: 'Installa root/ sul tuo dispositivo',
     installIntro: 'Aggiungila alla schermata Home o al Dock: si apre come un’app e funziona anche senza connessione.',
@@ -60,6 +65,11 @@ export const ROOT_STRINGS = defineStrings({
     privacyNote: 'Questa pagina non effettua richieste di rete: puoi verificarlo dagli strumenti per sviluppatori del browser.',
   },
   de: {
+    home: 'root/ Startseite',
+    hubTitle: 'Lokale, kostenlose Werkzeuge',
+    hubIntro: 'Werkzeuge für den Alltag, ohne Konto, ohne Abo und ohne Cloud. Wähle, was du brauchst, und installiere es: funktioniert auch offline.',
+    open: 'Öffnen',
+    hubInstallHint: 'Jedes Werkzeug wird einzeln installiert: öffne es und tippe auf «App installieren».',
     install: 'App installieren',
     installTitle: 'root/ auf deinem Gerät installieren',
     installIntro: 'Zum Home-Bildschirm oder Dock hinzufügen: öffnet sich wie eine App und funktioniert auch offline.',
@@ -96,6 +106,11 @@ export const ROOT_STRINGS = defineStrings({
     privacyNote: 'Diese Seite stellt keine Netzwerkanfragen: Du kannst es in den Entwicklertools deines Browsers prüfen.',
   },
   fr: {
+    home: 'Accueil root/',
+    hubTitle: 'Outils locaux et gratuits',
+    hubIntro: 'Des outils du quotidien, sans compte, sans abonnement et sans cloud. Choisis celui qu’il te faut et installe-le : il fonctionne aussi hors ligne.',
+    open: 'Ouvrir',
+    hubInstallHint: 'Chaque outil s’installe séparément : ouvre-le et touche « Installer l’app ».',
     install: 'Installer l’app',
     installTitle: 'Installer root/ sur ton appareil',
     installIntro: 'Ajoute-la à l’écran d’accueil ou au Dock : elle s’ouvre comme une app et fonctionne aussi hors ligne.',
@@ -132,6 +147,11 @@ export const ROOT_STRINGS = defineStrings({
     privacyNote: 'Cette page n’effectue aucune requête réseau : tu peux le vérifier dans les outils de développement du navigateur.',
   },
   es: {
+    home: 'Inicio root/',
+    hubTitle: 'Herramientas locales y gratuitas',
+    hubIntro: 'Herramientas de todos los días, sin cuentas, sin suscripciones y sin nube. Elige la que necesitas e instálala: funciona también sin conexión.',
+    open: 'Abrir',
+    hubInstallHint: 'Cada herramienta se instala por separado: ábrela y toca «Instalar app».',
     install: 'Instalar app',
     installTitle: 'Instala root/ en tu dispositivo',
     installIntro: 'Agrégala a la pantalla de inicio o al Dock: se abre como una app y funciona también sin conexión.',
@@ -168,6 +188,11 @@ export const ROOT_STRINGS = defineStrings({
     privacyNote: 'Esta página no hace peticiones de red: puedes comprobarlo en las herramientas de desarrollo del navegador.',
   },
   en: {
+    home: 'root/ home',
+    hubTitle: 'Local, free tools',
+    hubIntro: 'Everyday tools with no account, no subscription and no cloud. Pick the one you need and install it: it works offline too.',
+    open: 'Open',
+    hubInstallHint: 'Each tool installs on its own: open it and tap “Install app”.',
     install: 'Install app',
     installTitle: 'Install root/ on your device',
     installIntro: 'Add it to your Home Screen or Dock: it opens like an app and works offline too.',

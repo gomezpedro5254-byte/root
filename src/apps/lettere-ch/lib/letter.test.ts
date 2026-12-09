@@ -1,0 +1,66 @@
+import { describe, expect, it } from 'vitest'
+import { layoutLetter, longDate } from './letter'
+import { countPlaceholders, getTemplate } from '../templates'
+import { applyTemplate, EMPTY_PERSON, newLetter, parseBackup, switchLanguage } from '../store'
+import { renderPdf } from '@root/a4/pdf'
+import { LETTER_LANGS, TEMPLATE_IDS } from '../types'
+
+const sender = { ...EMPTY_PERSON, name: 'Laura Fontana', street: 'Via Nassa', buildingNumber: '5', postalCode: '6900', town: 'Lugano' }
+
+function texts(pages: ReturnType<typeof layoutLetter>) {
+  return pages.flatMap((p) => p.ops.flatMap((o) => (o.t === 'text' ? [o.s] : [])))
+}
+
+describe('lettere-ch', () => {
+  it('has every template in IT, DE, FR and EN', () => {
+    for (const lang of LETTER_LANGS)
+      for (const id of TEMPLATE_IDS) {
+        const tpl = getTemplate(id, lang)
+        if (id !== 'free') expect(tpl.subject.length && tpl.body.length).toBeGreaterThan(0)
+      }
+  })
+
+  it('formats long dates per language', () => {
+    expect(longDate('2026-12-09', 'it')).toBe('9 dicembre 2026')
+    expect(longDate('2026-12-09', 'de')).toBe('9. Dezember 2026')
+    expect(longDate('2026-12-09', 'fr')).toBe('9 décembre 2026')
+    expect(longDate('2026-12-09', 'en')).toBe('9 December 2026')
+  })
+
+  it('translates untouched text when the language changes, keeps edited text', () => {
+    const it = newLetter('it', 'cancel-contract', sender)
+    const de = switchLanguage(it, 'de')
+    expect(de.subject).toBe(getTemplate('cancel-contract', 'de').subject)
+    expect(de.closing).toBe('Freundliche Grüsse')
+    const edited = switchLanguage({ ...it, body: 'Testo mio' }, 'fr')
+    expect(edited.body).toBe('Testo mio')
+  })
+
+  it('marks tenancy termination as registered mail', () => {
+    const l = applyTemplate(newLetter('de'), 'cancel-rent')
+    expect(l.registered).toBe(true)
+    expect(texts(layoutLetter(l, sender))).toContain('EINSCHREIBEN')
+  })
+
+  it('counts placeholders left to complete', () => {
+    const tpl = getTemplate('cancel-contract', 'it')
+    expect(countPlaceholders(tpl.subject, tpl.body)).toBeGreaterThan(0)
+    expect(countPlaceholders('Nessun segnaposto')).toBe(0)
+  })
+
+  it('paginates long letters and renders a PDF', async () => {
+    const long = { ...newLetter('it'), body: Array.from({ length: 30 }, () => getTemplate('complaint', 'it').body).join('\n\n') }
+    const pages = layoutLetter(long, sender)
+    expect(pages.length).toBeGreaterThan(1)
+    const bytes = await renderPdf(pages, { title: 't', author: 't' })
+    expect(new TextDecoder().decode(bytes.slice(0, 5))).toBe('%PDF-')
+  })
+
+  it('rejects foreign backups and clips imported fields', () => {
+    expect(parseBackup({ format: 'other' })).toBeNull()
+    const b = parseBackup({ format: 'root/lettere backup', sender: { name: 'x'.repeat(500) }, letter: { lang: 'xx', body: 42 } })
+    expect(b!.sender.name).toHaveLength(70)
+    expect(b!.letter.lang).toBe('it')
+    expect(b!.letter.body).toBe('')
+  })
+})

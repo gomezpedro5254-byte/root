@@ -2,7 +2,7 @@
  * root/ service worker — generated at build time from src/root/sw-template.js.
  * Purpose: let the installed app open without a connection.
  * - Only same-origin GET requests are handled; everything else is ignored.
- * - Pages: network first (to get updates), cache as fallback.
+ * - Pages (home + every app): network first (to get updates), cache as fallback.
  * - Static files (hashed names): cache first.
  * No data is ever sent anywhere: user data lives in localStorage, not here.
  */
@@ -39,11 +39,15 @@ self.addEventListener('fetch', (event) => {
         .then((res) => {
           if (res.ok) {
             const copy = res.clone()
-            caches.open(CACHE).then((c) => c.put('./', copy))
+            caches.open(CACHE).then((c) => c.put(url.origin + url.pathname, copy))
           }
           return res
         })
-        .catch(() => caches.match('./', { ignoreSearch: true })),
+        .catch(() =>
+          caches
+            .match(url.origin + url.pathname, { ignoreSearch: true })
+            .then((hit) => hit || caches.match('./', { ignoreSearch: true })),
+        ),
     )
     return
   }

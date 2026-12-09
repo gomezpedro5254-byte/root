@@ -1,7 +1,7 @@
 import { memo } from 'react'
-import { A4, COLORS, type Op, type Page } from '../lib/draw'
-import { crossGeometry } from '../lib/cross'
-import { qrRuns } from '../lib/qr'
+import { A4, COLORS, type Op, type Page } from './draw'
+import { crossGeometry } from './cross'
+import { qrRuns } from './qr'
 
 /**
  * Renders one A4 page drawing list as vector SVG (mm units).
@@ -87,3 +87,16 @@ export const PageSvg = memo(function PageSvg({ page, label }: { page: Page; labe
     </svg>
   )
 })
+
+/** Print output: exact A4 vector pages, rendered outside the app layout. */
+export function PrintPages({ pages }: { pages: Page[] }) {
+  return (
+    <div className="root-print-only">
+      {pages.map((p, i) => (
+        <div key={i} className="root-print-page">
+          <PageSvg page={p} label={`${i + 1}`} />
+        </div>
+      ))}
+    </div>
+  )
+}

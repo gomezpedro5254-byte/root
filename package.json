@@ -1,8 +1,8 @@
 {
-  "name": "root-qr-bill",
+  "name": "root-local",
   "private": true,
   "version": "0.1.0",
-  "description": "root / qr-bill — Fatture e preventivi con Swiss QR-Bill, 100% nel browser. Nessun cloud, nessun abbonamento.",
+  "description": "root/ — strumenti locali, gratuiti e open source. Nessun cloud, nessun abbonamento.",
   "license": "MIT",
   "type": "module",
   "scripts": {

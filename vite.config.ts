@@ -40,6 +40,16 @@ function rootSecurityHeaders(): Plugin {
   }
 }
 
+/**
+ * Every page of the site. Each root/ app lives in its own folder with its own
+ * manifest, so people install only the tools they want.
+ */
+const PAGES = [
+  { name: 'home', html: 'index.html', url: './' },
+  { name: 'qr-bill', html: 'qr-bill/index.html', url: 'qr-bill/' },
+  { name: 'lettere', html: 'lettere/index.html', url: 'lettere/' },
+]
+
 /** Lists every file under public/ (copied as-is to dist/). */
 function publicFiles(dir = 'public'): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -74,7 +84,7 @@ function rootServiceWorker(): Plugin {
       const template = readFileSync('src/root/sw-template.js', 'utf-8')
       const source = template
         .replace('__VERSION__', version)
-        .replace('__PRECACHE__', JSON.stringify(['./', ...files.filter((f) => f !== 'sw.js')]))
+        .replace('__PRECACHE__', JSON.stringify([...PAGES.map((p) => p.url), ...files.filter((f) => f !== 'sw.js' && !f.endsWith('.html'))]))
       this.emitFile({ type: 'asset', fileName: 'sw.js', source })
     },
   }
@@ -92,6 +102,9 @@ export default defineConfig({
     // Sin data: URIs inline para scripts; todo como archivo propio bajo 'self'.
     assetsInlineLimit: 0,
     modulePreload: { polyfill: false },
+    rolldownOptions: {
+      input: Object.fromEntries(PAGES.map((p) => [p.name, fileURLToPath(new URL(p.html, import.meta.url))])),
+    },
   },
   test: {
     environment: 'node',

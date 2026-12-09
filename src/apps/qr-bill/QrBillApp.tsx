@@ -81,7 +81,7 @@ export function QrBillApp() {
   async function downloadPdf() {
     setBusy(true)
     try {
-      const { renderPdf } = await import('./lib/pdf')
+      const { renderPdf } = await import('@root/a4/pdf')
       const bytes = await renderPdf(pages, { title: `${doc.number} — ${doc.customer.name}`, author: issuer.name })
       downloadBlob(bytes as Uint8Array<ArrayBuffer>, fileName, 'application/pdf')
       store.saveToHistory(doc)

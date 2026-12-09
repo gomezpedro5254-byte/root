@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { UI_LANGS, type UiLang } from '@root/i18n'
+import { useUiLang } from '@root/useUiLang'
 import { bool, clearApp, isRecord, num, oneOf, readJson, storageKey, str, writeJson } from '@root/storage'
 import { todayIso } from './lib/format'
 import type { Address, BillDocument, DocKind, DocLang, Issuer, LineItem, ReferenceType } from './types'
@@ -16,7 +16,6 @@ const K = {
   issuer: storageKey(APP, 'issuer'),
   draft: storageKey(APP, 'draft'),
   history: storageKey(APP, 'history'),
-  lang: storageKey(APP, 'lang'),
 }
 const HISTORY_MAX = 50
 export const BACKUP_FORMAT = 'root/qr-bill backup'
@@ -149,16 +148,11 @@ export function parseBackup(v: unknown): Omit<Backup, 'format' | 'version' | 'ex
 
 // ---------------------------------------------------------------- hook
 
-function initialLang(): UiLang {
-  const saved = readJson(K.lang)
-  return oneOf(saved, UI_LANGS, 'it')
-}
-
 export function useQrBillStore() {
   const [issuer, setIssuer] = useState<Issuer>(() => parseIssuer(readJson(K.issuer) ?? EMPTY_ISSUER))
   const [doc, setDoc] = useState<BillDocument>(() => parseDocument(readJson(K.draft)) ?? newDocument())
   const [history, setHistory] = useState<BillDocument[]>(() => parseHistory(readJson(K.history)))
-  const [lang, setLang] = useState<UiLang>(initialLang)
+  const [lang, setLang] = useUiLang()
 
   // Autosave (debounced) — local only.
   useEffect(() => {
@@ -172,10 +166,6 @@ export function useQrBillStore() {
   useEffect(() => {
     writeJson(K.history, history)
   }, [history])
-  useEffect(() => {
-    writeJson(K.lang, lang)
-    document.documentElement.lang = lang
-  }, [lang])
 
   const saveToHistory = useCallback((d: BillDocument) => {
     const stamped = { ...d, updatedAt: Date.now() }

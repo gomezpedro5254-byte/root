@@ -10,17 +10,20 @@ import { supportLinks } from '../support'
 const HAS_SUPPORT = supportLinks().length > 0
 
 /**
- * Shared chrome for every root/ app: header "root / <app>", language switch,
+ * Shared chrome for every root/ page: header "root / <app>", language switch,
  * "root/" about modal and the privacy footer.
+ * `app` is omitted on the home page; `rootPath` points back to the home page.
  */
 export function RootShell({
   app,
+  rootPath = '../',
   lang,
   onLangChange,
   actions,
   children,
 }: {
-  app: string
+  app?: string
+  rootPath?: './' | '../'
   lang: UiLang
   onLangChange: (l: UiLang) => void
   actions?: ReactNode
@@ -36,20 +39,15 @@ export function RootShell({
         <header className="root-no-print sticky top-0 z-20 border-b border-ink bg-paper/95 backdrop-blur-sm">
           <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5 lg:px-6">
             <h1 className="flex items-baseline gap-1.5 text-lg leading-none font-bold tracking-tight">
-              <button
-                type="button"
-                onClick={() => setAboutOpen(true)}
-                className="cursor-pointer text-ink hover:text-accent"
-                title={s.about}
-              >
+              <a href={rootPath} className="text-ink hover:text-accent" title={s.home}>
                 root
-              </button>
+              </a>
               <span className="text-accent">/</span>
-              <span>{app}</span>
+              {app && <span>{app}</span>}
             </h1>
             <div className="ml-auto flex flex-wrap items-center gap-2">
               {actions}
-              <InstallButton lang={lang} />
+              {app && <InstallButton lang={lang} />}
               <Button variant="ghost" onClick={() => setAboutOpen(true)} className="root-mono">
                 root/
               </Button>
@@ -104,9 +102,15 @@ export function RootShell({
         <ul className="border-t border-grid">
           {ROOT_APPS.map((a) => (
             <li key={a.slug} className="flex items-baseline gap-3 border-b border-grid py-2 text-sm">
-              <span className="root-mono w-40 shrink-0">
-                root / <span className="font-bold">{a.slug}</span>
-              </span>
+              {a.path ? (
+                <a href={rootPath + a.path} className="root-mono w-40 shrink-0 hover:text-accent">
+                  root / <span className="font-bold underline underline-offset-2">{a.slug}</span>
+                </a>
+              ) : (
+                <span className="root-mono w-40 shrink-0">
+                  root / <span className="font-bold">{a.slug}</span>
+                </span>
+              )}
               <span className="flex-1 text-muted">{a.description[lang]}</span>
               <span className={`text-[11px] font-bold uppercase ${a.status === 'available' ? 'text-accent' : 'text-muted'}`}>
                 {a.status === 'available' ? s.available : s.planned}
