@@ -13,7 +13,7 @@
 
 | Gioco | Cosa fa | Link |
 |---|---|---|
-| **PuzleMágico** | Puzzle e giochi con le tue foto, con voce | [/puzlemagico/](https://root-local.github.io/puzlemagico/) · [repo](https://github.com/root-local/puzlemagico) |
+| **Mundo Mágico** | Computer giocattolo per bambini dai 4 ai 7 anni: puzzle con le proprie foto, musica, disegno, lettere, orologio e altro; tempo di gioco e PIN per i genitori | [/puzlemagico/](https://root-local.github.io/puzlemagico/) · [repo](https://github.com/root-local/puzlemagico) |
 
 Ogni strumento si installa da solo (pulsante *Installa app*) e funziona anche offline.
 

@@ -61,17 +61,17 @@ export const ROOT_APPS: RootApp[] = [
   },
   {
     slug: 'puzlemagico',
-    name: 'PuzleMágico',
+    name: 'Mundo Mágico',
     kind: 'game',
     status: 'available',
     // Separate repository (root-local/puzlemagico), served at the same origin.
     path: 'puzlemagico/',
     description: {
-      it: 'Puzzle e giochi con le tue foto, con voce e lingue per bambini',
-      de: 'Puzzles und Spiele mit deinen Fotos, mit Stimme, für Kinder',
-      fr: 'Puzzles et jeux avec tes photos, avec voix, pour les enfants',
-      es: 'Rompecabezas y juegos con tus fotos, con voz, para chicos',
-      en: 'Puzzles and games with your own photos, with voice, for kids',
+      it: 'Un computer giocattolo per bambini dai 4 ai 7 anni: puzzle con le proprie foto, musica, disegno, lettere, orologio e altro. Tempo di gioco e PIN per i genitori. Funziona senza internet.',
+      de: 'Ein Spielzeugcomputer für Kinder von 4 bis 7 Jahren: Puzzles mit eigenen Fotos, Musik, Malen, Buchstaben, Uhr und mehr. Spielzeit und Eltern-PIN. Funktioniert ohne Internet.',
+      fr: 'Un ordinateur jouet pour les enfants de 4 à 7 ans : puzzles avec ses propres photos, musique, dessin, lettres, horloge et plus. Temps de jeu et code parental. Fonctionne sans internet.',
+      es: 'Una compu de juguete para chicos de 4 a 7 años: rompecabezas con fotos propias, música, pintar, letras, reloj y más. Tiempo de juego y PIN para padres. Funciona sin internet.',
+      en: 'A toy computer for children aged 4 to 7: puzzles with your own photos, music, drawing, letters, clock and more. Play-time limit and parent PIN. Works offline.',
     },
   },
   {

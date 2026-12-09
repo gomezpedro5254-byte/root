@@ -104,7 +104,7 @@ export function RootShell({
             <li key={a.slug} className="flex items-baseline gap-3 border-b border-grid py-2 text-sm">
               {a.path ? (
                 <a href={rootPath + a.path} className="root-mono w-40 shrink-0 hover:text-accent">
-                  root / <span className="font-bold underline underline-offset-2">{a.slug}</span>
+                  {a.name ? <span className="font-bold underline underline-offset-2">{a.name}</span> : <>root / <span className="font-bold underline underline-offset-2">{a.slug}</span></>}
                 </a>
               ) : (
                 <span className="root-mono w-40 shrink-0">
