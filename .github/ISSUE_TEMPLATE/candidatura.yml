@@ -1,0 +1,31 @@
+name: Candidatura per entrare in root/ / Postulación / Apply to join
+description: Vuoi far parte del collettivo? Raccontaci di te.
+title: "Candidatura: "
+labels: [candidatura]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Questa issue è **pubblica**: non scrivere dati personali (telefono, indirizzo…).
+        Non serve essere programmatori: cerchiamo anche design, traduzioni, test e diffusione.
+  - type: checkboxes
+    id: roles
+    attributes:
+      label: Come vorresti contribuire?
+      options:
+        - label: Sviluppo
+        - label: Design
+        - label: Traduzioni
+        - label: Test / segnalazione bug
+        - label: Diffusione / comunità
+  - type: textarea
+    id: about
+    attributes:
+      label: Due righe su di te
+      description: Cosa ti piace fare e perché ti interessa root/.
+    validations: { required: true }
+  - type: input
+    id: links
+    attributes:
+      label: Link (facoltativo)
+      description: Portfolio, GitHub, sito…

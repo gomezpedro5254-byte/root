@@ -1,0 +1,76 @@
+import type { Dict } from './i18n'
+
+/**
+ * Registry of root/ tools. Add yours here when you propose a new one
+ * (see CONTRIBUTING.md → "Proporre un nuovo strumento").
+ */
+export interface RootApp {
+  slug: string
+  status: 'available' | 'planned'
+  description: Dict<string>
+}
+
+/** Public repository of the collective. Change it when you fork. */
+export const REPO_URL = 'https://github.com/gomezpedro5254-byte/root'
+
+/**
+ * Optional private contact for people applying to join the group.
+ * Leave empty to use the public GitHub form instead.
+ */
+export const CONTACT_EMAIL = ''
+
+/** Pre-filled GitHub issue forms (see .github/ISSUE_TEMPLATE/). */
+export const PARTICIPATE = {
+  suggest: `${REPO_URL}/issues/new?template=suggerimento.yml`,
+  requestTool: `${REPO_URL}/issues/new?template=richiesta-strumento.yml`,
+  join: CONTACT_EMAIL
+    ? `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Candidatura root/')}`
+    : `${REPO_URL}/issues/new?template=candidatura.yml`,
+} as const
+
+export const ROOT_APPS: RootApp[] = [
+  {
+    slug: 'qr-bill',
+    status: 'available',
+    description: {
+      it: 'Preventivi e fatture con Swiss QR-Bill',
+      de: 'Offerten und Rechnungen mit Swiss QR-Bill',
+      fr: 'Devis et factures avec Swiss QR-Bill',
+      es: 'Presupuestos y facturas con Swiss QR-Bill',
+      en: 'Quotes and invoices with Swiss QR-Bill',
+    },
+  },
+  {
+    slug: 'fatture-mediche',
+    status: 'planned',
+    description: {
+      it: 'Archivio e rimborsi delle fatture mediche',
+      de: 'Archiv und Rückerstattung von Arztrechnungen',
+      fr: 'Archive et remboursements des factures médicales',
+      es: 'Archivo y reembolsos de facturas médicas',
+      en: 'Medical bills archive and reimbursements',
+    },
+  },
+  {
+    slug: 'lettere-ch',
+    status: 'planned',
+    description: {
+      it: 'Lettere formali svizzere (disdette, reclami, richieste)',
+      de: 'Formelle Schweizer Briefe (Kündigungen, Reklamationen, Anfragen)',
+      fr: 'Lettres formelles suisses (résiliations, réclamations, demandes)',
+      es: 'Cartas formales suizas (bajas, reclamos, solicitudes)',
+      en: 'Swiss formal letters (cancellations, complaints, requests)',
+    },
+  },
+  {
+    slug: 'spese',
+    status: 'planned',
+    description: {
+      it: 'Controllo delle spese personali e di casa',
+      de: 'Persönliche und Haushaltsausgaben im Griff',
+      fr: 'Suivi des dépenses personnelles et du ménage',
+      es: 'Control de gastos personales y del hogar',
+      en: 'Personal and household expense tracking',
+    },
+  },
+]

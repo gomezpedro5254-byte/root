@@ -1,0 +1,27 @@
+name: Richiesta di uno strumento / Pedido de herramienta / Tool request
+description: Chiedi un nuovo strumento root/ gratuito e locale.
+title: "Strumento: root / "
+labels: [nuovo-strumento]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Che problema risolve?
+      description: Il compito reale di tutti i giorni (trámite, fattura, lettera, conto…).
+    validations: { required: true }
+  - type: textarea
+    id: replaces
+    attributes:
+      label: Cosa usi oggi?
+      description: Quale app a pagamento, abbonamento o servizio cloud sostituirebbe?
+  - type: textarea
+    id: data
+    attributes:
+      label: Quali dati tratta?
+      description: Ricorda — tutto resterà solo nel dispositivo dell'utente.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Partecipazione
+      options:
+        - label: Mi piacerebbe aiutare a costruirlo

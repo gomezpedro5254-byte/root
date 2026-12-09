@@ -1,0 +1,21 @@
+name: Suggerimento / Sugerencia / Suggestion
+description: Un'idea per migliorare root/ o uno dei suoi strumenti.
+title: "Idea: "
+labels: [idea]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Grazie! Scrivi in italiano, Deutsch, français, English o español.
+  - type: dropdown
+    id: app
+    attributes:
+      label: Strumento
+      options: [root (generale), qr-bill, altro]
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes:
+      label: La tua idea
+      description: Cosa cambieresti e perché?
+    validations: { required: true }

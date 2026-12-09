@@ -1,0 +1,119 @@
+/*
+ * root/ Design System — base tokens.
+ * Swiss International Typographic Style: grid, high contrast, one accent.
+ * Every root/ app imports this file and uses only these tokens.
+ */
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #fafafa;
+  --color-surface: #ffffff;
+  --color-ink: #111111;
+  --color-muted: #6b6b6b;
+  --color-grid: #e5e5e5;
+  --color-grid-strong: #c8c8c8;
+  --color-accent: #d52b1e;
+  --color-accent-ink: #ffffff;
+
+  /* System fonts only: no third-party font requests. */
+  --font-sans: 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, monospace;
+
+  --radius-root: 2px;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@layer components {
+  .root-label {
+    @apply block text-[11px] font-bold tracking-[0.06em] text-muted uppercase;
+  }
+  .root-input {
+    @apply block w-full rounded-[var(--radius-root)] border border-grid-strong bg-surface px-2.5 py-1.5 text-sm text-ink placeholder:text-[#a3a3a3] hover:border-ink focus:border-ink focus:outline-none;
+  }
+  .root-input[aria-invalid='true'] {
+    @apply border-accent;
+  }
+  .root-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .root-btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-root)] border px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .root-btn-primary {
+    @apply border-ink bg-ink text-paper hover:border-accent hover:bg-accent;
+  }
+  .root-btn-secondary {
+    @apply border-grid-strong bg-surface text-ink hover:border-ink;
+  }
+  .root-btn-ghost {
+    @apply border-transparent bg-transparent text-ink hover:border-grid-strong;
+  }
+  .root-btn-danger {
+    @apply border-grid-strong bg-surface text-accent hover:border-accent;
+  }
+}
+
+/* ---------- Print: only the A4 pages, exact size, no margins ---------- */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+  .root-no-print {
+    display: none !important;
+  }
+  .root-print-only {
+    display: block !important;
+  }
+  .root-print-page {
+    width: 210mm;
+    height: 297mm;
+    margin: 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .root-print-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+  .root-print-page svg {
+    width: 210mm;
+    height: 297mm;
+    display: block;
+  }
+}
+
+.root-print-only {
+  display: none;
+}
