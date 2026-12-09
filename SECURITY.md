@@ -8,6 +8,7 @@ Le app root/ sono **siti statici senza backend**. Non esistono server, database 
 |---|---|
 | CSP `default-src 'none'`, `script-src 'self'`, `connect-src 'none'`, `form-action 'none'`, `base-uri 'none'`, `object-src 'none'` | `<meta>` iniettato in build (`vite.config.ts`) + `public/_headers` |
 | `frame-ancestors 'none'`, `X-Frame-Options: DENY` (anti-clickjacking), HSTS, `nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy` | `public/_headers` (Cloudflare Pages / Netlify) |
+| Service worker proprio (`worker-src 'self'`), generato in build da `src/root/sw-template.js`: gestisce solo richieste GET alla stessa origine per l'uso offline; non vede né salva i dati dell'utente | `vite.config.ts` |
 | Nessuna risorsa di terzi a runtime (CDN, font, analytics, iframe) | revisione del codice |
 | Testo sempre reso da React (escaping), mai `innerHTML` / `dangerouslySetInnerHTML` | revisione del codice |
 | JSON importati: limite 2 MB, `JSON.parse`, validazione e taglio di ogni campo | `src/root/storage.ts`, `src/apps/*/store.ts` |

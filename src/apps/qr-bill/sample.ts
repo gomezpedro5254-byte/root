@@ -27,6 +27,7 @@ export function sampleDocument(): BillDocument {
     number: '2026-041',
     date: todayIso(),
     termDays: 30,
+    noDueDate: false,
     customer: {
       name: 'Laura Fontana',
       street: 'Via Nassa',

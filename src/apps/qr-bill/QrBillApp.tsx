@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { RootShell } from '@root/components/RootShell'
-import { Button, Section, Segmented, Select, TextArea, TextInput } from '@root/components/ui'
+import { Button, Checkbox, Section, Segmented, Select, TextArea, TextInput } from '@root/components/ui'
 import { downloadBlob } from '@root/storage'
 import { ItemsEditor } from './components/ItemsEditor'
 import { DataPanel } from './components/DataPanel'
@@ -184,8 +184,17 @@ export function QrBillApp() {
                 <label className="root-label mb-1" htmlFor="doc-date">{t.date}</label>
                 <input id="doc-date" type="date" className="root-input root-mono" value={doc.date} onChange={(e) => e.target.value && setD({ date: e.target.value })} />
               </div>
-              <TextInput className="col-span-3 sm:col-span-2" label={doc.kind === 'invoice' ? t.dueDays : t.validDays} value={String(doc.termDays)} mono inputMode="numeric" maxLength={4}
-                onChange={(v) => setD({ termDays: Math.min(3650, Math.max(0, Number(v.replace(/\D/g, '')) || 0)) })} />
+              <div className="col-span-3 sm:col-span-2">
+                {!(doc.kind === 'invoice' && doc.noDueDate) && (
+                  <TextInput label={doc.kind === 'invoice' ? t.dueDays : t.validDays} value={String(doc.termDays)} mono inputMode="numeric" maxLength={4}
+                    onChange={(v) => setD({ termDays: Math.min(3650, Math.max(0, Number(v.replace(/\D/g, '')) || 0)) })} />
+                )}
+                {doc.kind === 'invoice' && (
+                  <div className={doc.noDueDate ? 'pt-6' : 'mt-1.5'}>
+                    <Checkbox label={t.noDueDate} checked={doc.noDueDate} onChange={(noDueDate) => setD({ noDueDate })} />
+                  </div>
+                )}
+              </div>
               <TextInput className="col-span-3 sm:col-span-3" label={t.customerRef} value={doc.customerRef} mono maxLength={35} onChange={(customerRef) => setD({ customerRef })} />
               <Select<DocLang> className="col-span-6 sm:col-span-3" label={t.docLang} value={doc.lang} options={DOC_LANGS} onChange={(l) => setD({ lang: l })} />
             </div>

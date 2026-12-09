@@ -3,6 +3,9 @@ import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath } from 'node:url'
+import { createHash } from 'node:crypto'
+import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { join, relative } from 'node:path'
 
 /**
  * Content-Security-Policy estricta, inyectada solo en el build de producción
@@ -17,7 +20,7 @@ const CSP = [
   "font-src 'self'",
   "connect-src 'none'",
   "manifest-src 'self'",
-  "worker-src 'none'",
+  "worker-src 'self'", // only our own service worker (offline support)
   "frame-src 'none'",
   "object-src 'none'",
   "base-uri 'none'",
@@ -37,10 +40,50 @@ function rootSecurityHeaders(): Plugin {
   }
 }
 
+/** Lists every file under public/ (copied as-is to dist/). */
+function publicFiles(dir = 'public'): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const full = join(dir, name)
+    return statSync(full).isDirectory() ? publicFiles(full) : [relative('public', full).split('\\').join('/')]
+  })
+}
+
+/**
+ * Generates dist/sw.js: a tiny, dependency-free service worker that precaches
+ * the app so it opens offline once installed. It only ever touches requests
+ * to its own origin; it never talks to any other server.
+ */
+function rootServiceWorker(): Plugin {
+  return {
+    name: 'root-service-worker',
+    apply: 'build',
+    generateBundle(_, bundle) {
+      const files = [
+        ...Object.keys(bundle),
+        ...publicFiles().filter((f) => !f.startsWith('_')), // skip _headers etc.
+      ]
+        .filter((f) => !f.endsWith('.map'))
+        .sort()
+      const hash = createHash('sha256')
+      for (const f of Object.keys(bundle).sort()) {
+        const item = bundle[f]!
+        hash.update(f).update(item.type === 'chunk' ? item.code : String(item.source))
+      }
+      for (const f of publicFiles()) hash.update(f).update(readFileSync(join('public', f)))
+      const version = hash.digest('hex').slice(0, 12)
+      const template = readFileSync('src/root/sw-template.js', 'utf-8')
+      const source = template
+        .replace('__VERSION__', version)
+        .replace('__PRECACHE__', JSON.stringify(['./', ...files.filter((f) => f !== 'sw.js')]))
+      this.emitFile({ type: 'asset', fileName: 'sw.js', source })
+    },
+  }
+}
+
 export default defineConfig({
   // Rutas relativas: funciona igual en GitHub Pages (/repo/) y Cloudflare Pages (/).
   base: './',
-  plugins: [react(), tailwindcss(), rootSecurityHeaders()],
+  plugins: [react(), tailwindcss(), rootSecurityHeaders(), rootServiceWorker()],
   resolve: {
     alias: { '@root': fileURLToPath(new URL('./src/root', import.meta.url)) },
   },

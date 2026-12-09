@@ -42,6 +42,8 @@ export interface BillDocument {
   date: string
   /** invoice: payment term in days; quote: validity in days */
   termDays: number
+  /** Invoice without a due date (no "due" field, no payment-term line). */
+  noDueDate: boolean
   customer: Address
   customerRef: string
   items: LineItem[]

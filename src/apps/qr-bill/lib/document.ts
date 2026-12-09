@@ -99,11 +99,12 @@ export function layoutDocument(doc: BillDocument, issuer: Issuer): Page[] {
 
   // Title + meta row.
   text(L, 84, doc.kind === 'invoice' ? t.invoice : t.quote, 22, { bold: true })
+  const noDue = doc.kind === 'invoice' && doc.noDueDate
   const meta: Array<[string, string]> = [
     [t.number, doc.number],
     [t.date, formatDate(doc.date)],
-    [doc.kind === 'invoice' ? t.due : t.validUntil, formatDate(addDays(doc.date, doc.termDays))],
   ]
+  if (!noDue) meta.push([doc.kind === 'invoice' ? t.due : t.validUntil, formatDate(addDays(doc.date, doc.termDays))])
   if (doc.customerRef.trim()) meta.push([t.customerRef, doc.customerRef])
   meta.forEach(([label, value], i) => {
     const x = L + i * 42
@@ -148,7 +149,7 @@ export function layoutDocument(doc: BillDocument, issuer: Issuer): Page[] {
 
   // ------------------------------------------------------------ Notes / conditions
   const paragraphs: Array<[string | null, string]> = []
-  paragraphs.push([null, doc.kind === 'invoice' ? t.paymentTerms(doc.termDays) : t.quoteValidity(doc.termDays)])
+  if (!noDue) paragraphs.push([null, doc.kind === 'invoice' ? t.paymentTerms(doc.termDays) : t.quoteValidity(doc.termDays)])
   if (doc.conditions.trim()) paragraphs.push([t.conditions, doc.conditions])
   if (doc.notes.trim()) paragraphs.push([t.notes, doc.notes])
   for (const [heading, body] of paragraphs) {

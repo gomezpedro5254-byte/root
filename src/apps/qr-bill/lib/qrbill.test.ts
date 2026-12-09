@@ -147,3 +147,15 @@ describe('donation config', () => {
     expect(links.map((l) => l.label)).toEqual(['Patreon'])
   })
 })
+
+describe('invoice without due date', () => {
+  it('omits the due date and payment terms', () => {
+    const texts = (d: ReturnType<typeof sampleDocument>) =>
+      layoutDocument(d, SAMPLE_ISSUER)[0]!.ops.flatMap((o) => (o.t === 'text' ? [o.s] : []))
+    const withDue = texts(sampleDocument())
+    const noDue = texts({ ...sampleDocument(), noDueDate: true })
+    expect(withDue).toContain('SCADENZA')
+    expect(noDue).not.toContain('SCADENZA')
+    expect(noDue.some((s) => s.startsWith('Pagabile entro'))).toBe(false)
+  })
+})

@@ -3,6 +3,7 @@ import { PARTICIPATE, REPO_URL, ROOT_APPS } from '../apps'
 import { LangContext, ROOT_STRINGS, UI_LANGS, type UiLang } from '../i18n'
 import { Button, Modal, Segmented } from './ui'
 import { SupportModal } from './SupportModal'
+import { InstallButton } from './InstallButton'
 import { supportLinks } from '../support'
 
 /** Donations are shown only once at least one platform link is configured. */
@@ -48,6 +49,7 @@ export function RootShell({
             </h1>
             <div className="ml-auto flex flex-wrap items-center gap-2">
               {actions}
+              <InstallButton lang={lang} />
               <Button variant="ghost" onClick={() => setAboutOpen(true)} className="root-mono">
                 root/
               </Button>

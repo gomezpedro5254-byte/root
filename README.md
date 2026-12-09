@@ -21,13 +21,14 @@ Nessun cloud, nessun abbonamento, nessun account. I tuoi dati non escono mai dal
 | | |
 |---|---|
 | **Preventivo** | Documento A4 con voci, IVA, condizioni e validità. Si converte in fattura QR con un clic. |
-| **Fattura + Swiss QR-Bill** | A4 completo con sezione pagamento e ricevuta standard (210 × 105 mm). |
+| **Fattura + Swiss QR-Bill** | A4 completo con sezione pagamento e ricevuta standard (210 × 105 mm), con o senza scadenza. |
 | **Swiss QR Code** | Payload `SPC` / `0200`, 31 elementi, UTF-8, correzione d'errore **M**, croce svizzera 7 × 7 mm, codice 46 × 46 mm. Indirizzi strutturati (tipo `S`). |
 | **Validazione** | IBAN CH/LI con checksum, riconoscimento QR-IBAN, riferimento QR (`QRR`, modulo 10 ricorsivo), riferimento creditore ISO 11649 (`SCOR`) o `NON`. |
 | **IVA svizzera** | 0 % · 2.6 % · 3.8 % · 8.1 % per voce, riepilogo per aliquota, arrotondamento a 5 centesimi (CHF). |
 | **Anteprima esatta** | Anteprima, stampa e PDF usano **lo stesso motore di impaginazione** (in mm, metriche Helvetica): ciò che vedi è ciò che scarichi. |
 | **Lingue** | Interfaccia IT / DE / FR / EN / ES (predefinita IT). Documento in IT / DE / FR / EN (le lingue ufficiali del QR-Bill). |
 | **Dati locali** | Profilo emittente, bozza e storico in `localStorage`. Backup JSON, importazione validata, cancellazione totale. |
+| **Installabile** | Pulsante *Installa app*: si aggiunge alla schermata Home o al Dock e funziona anche offline (service worker senza dipendenze). Su iPhone e Safari mostra i passaggi. |
 | **Esempio Ticino** | Una falegnameria fittizia di Caslano con il QR-IBAN di test ufficiale: per provare e scansionare subito. *Non pagare.* |
 
 ## Avvio rapido
