@@ -1,6 +1,8 @@
 # root / qr-bill
 
 **Preventivi e fatture con Swiss QR-Bill, 100% nel browser.**
+
+**→ Usala ora: [root-local.github.io](https://root-local.github.io)**
 Nessun cloud, nessun abbonamento, nessun account. I tuoi dati non escono mai dal tuo dispositivo.
 
 `root / qr-bill` è il primo strumento di **root/**, un collettivo aperto che libera gli strumenti di tutti i giorni da abbonamenti, account obbligatori e raccolta di dati nel cloud.

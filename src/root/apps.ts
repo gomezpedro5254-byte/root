@@ -11,7 +11,7 @@ export interface RootApp {
 }
 
 /** Public repository of the collective. Change it when you fork. */
-export const REPO_URL = 'https://github.com/gomezpedro5254-byte/root'
+export const REPO_URL = 'https://github.com/root-local/root-local.github.io'
 
 /**
  * Optional private contact for people applying to join the group.
