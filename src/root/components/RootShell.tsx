@@ -3,6 +3,10 @@ import { PARTICIPATE, REPO_URL, ROOT_APPS } from '../apps'
 import { LangContext, ROOT_STRINGS, UI_LANGS, type UiLang } from '../i18n'
 import { Button, Modal, Segmented } from './ui'
 import { SupportModal } from './SupportModal'
+import { supportLinks } from '../support'
+
+/** Donations are shown only once at least one platform link is configured. */
+const HAS_SUPPORT = supportLinks().length > 0
 
 /**
  * Shared chrome for every root/ app: header "root / <app>", language switch,
@@ -66,16 +70,20 @@ export function RootShell({
               <span className="mr-2 inline-block size-2 bg-accent align-middle" aria-hidden="true" />
               {s.footer}
             </p>
-            <button
-              type="button"
-              className="ml-auto cursor-pointer font-bold text-accent underline-offset-2 hover:underline"
-              onClick={() => setSupportOpen(true)}
-            >
-              {s.support}
-            </button>
+            <div className="ml-auto flex flex-wrap items-center gap-x-6 gap-y-1">
+            {HAS_SUPPORT && (
+              <button
+                type="button"
+                className="cursor-pointer font-bold text-accent underline-offset-2 hover:underline"
+                onClick={() => setSupportOpen(true)}
+              >
+                {s.support}
+              </button>
+            )}
             <button type="button" className="cursor-pointer text-muted underline-offset-2 hover:text-ink hover:underline" onClick={() => setAboutOpen(true)}>
               {s.about} · {s.contribute}
             </button>
+            </div>
           </div>
         </footer>
       </div>
@@ -134,21 +142,23 @@ export function RootShell({
           <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="root-btn root-btn-secondary">
             {s.repo} ↗
           </a>
-          <Button
-          variant="secondary"
-          className="border-accent text-accent"
-          onClick={() => {
-            setAboutOpen(false)
-            setSupportOpen(true)
-          }}
-        >
-          {s.support}
-        </Button>
+          {HAS_SUPPORT && (
+            <Button
+              variant="secondary"
+              className="border-accent text-accent"
+              onClick={() => {
+                setAboutOpen(false)
+                setSupportOpen(true)
+              }}
+            >
+              {s.support}
+            </Button>
+          )}
         </div>
         <p className="mt-5 border-t border-grid pt-3 text-xs text-muted">{s.privacyNote}</p>
       </Modal>
 
-      <SupportModal open={supportOpen} onClose={() => setSupportOpen(false)} lang={lang} />
+      {HAS_SUPPORT && <SupportModal open={supportOpen} onClose={() => setSupportOpen(false)} lang={lang} />}
     </LangContext.Provider>
   )
 }

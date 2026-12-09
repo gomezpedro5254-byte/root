@@ -1,8 +1,8 @@
 /**
  * Donation channels for the root/ collective.
  *
- * Fill in only the platforms you actually use; empty values are hidden and,
- * with none filled in, the modal shows a "coming soon" message.
+ * Fill in only the platforms you actually use; empty values are hidden.
+ * With none filled in, the "Support root/" button is not shown at all.
  * - Only https:// links are accepted. They open the platform's own site in a
  *   new tab: no third-party script, widget or iframe is ever embedded
  *   (the CSP would block them anyway).
