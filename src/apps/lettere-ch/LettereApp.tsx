@@ -4,7 +4,8 @@ import { Button, Checkbox, Section, Select, TextArea, TextInput } from '@root/co
 import { PageSvg, PrintPages } from '@root/a4/PageSvg'
 import { downloadBlob, readJsonFile } from '@root/storage'
 import { todayIso } from '@root/date'
-import { layoutLetter } from './lib/letter'
+import { DOCX_MIME, renderDocx } from '@root/docx'
+import { layoutLetter, letterToDocx } from './lib/letter'
 import { countPlaceholders } from './templates'
 import { applyTemplate, EMPTY_PERSON, isPristine, newLetter, switchLanguage, useLettereStore } from './store'
 import { TEMPLATE_IDS, type Letter, type LetterLang, type Person, type TemplateId } from './types'
@@ -99,6 +100,21 @@ export function LettereApp() {
     }
   }
 
+  function downloadWord() {
+    const bytes = renderDocx(letterToDocx(letter, sender), { title: letter.subject || 'Lettera', author: sender.name })
+    downloadBlob(bytes, fileName.replace(/\.pdf$/, '.docx'), DOCX_MIME)
+  }
+
+  const exportButtons = (
+    <>
+      <Button onClick={printA4}>{t.print}</Button>
+      <Button onClick={downloadWord}>{t.downloadWord}</Button>
+      <Button variant="primary" onClick={downloadPdf} disabled={busy}>
+        {busy ? t.generating : t.download}
+      </Button>
+    </>
+  )
+
   function printA4() {
     const prev = document.title
     document.title = fileName.replace(/\.pdf$/, '')
@@ -127,12 +143,7 @@ export function LettereApp() {
       <div className="root-no-print border-b border-grid bg-surface">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-3 px-4 py-2.5 lg:px-6">
           <p className={`text-sm ${open > 0 ? 'text-accent' : 'font-bold'}`}>{open > 0 ? t.placeholders(open) : t.ready}</p>
-          <div className="ml-auto flex gap-2">
-            <Button onClick={printA4}>{t.print}</Button>
-            <Button variant="primary" onClick={downloadPdf} disabled={busy}>
-              {busy ? t.generating : t.download}
-            </Button>
-          </div>
+          <div className="ml-auto flex flex-wrap gap-2">{exportButtons}</div>
         </div>
       </div>
 
@@ -257,6 +268,11 @@ export function LettereApp() {
                 <PageSvg page={p} label={`${t.preview} ${i + 1}`} />
               </div>
             ))}
+          </div>
+          <div className="mt-4 border border-ink bg-surface p-4">
+            <h3 className="text-sm font-bold tracking-wide uppercase">{t.exportTitle}</h3>
+            <p className="mt-1 text-xs text-muted">{t.exportHint}</p>
+            <div className="mt-3 flex flex-wrap gap-2">{exportButtons}</div>
           </div>
         </aside>
       </div>

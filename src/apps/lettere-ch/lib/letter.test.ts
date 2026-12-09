@@ -64,3 +64,19 @@ describe('lettere-ch', () => {
     expect(b!.letter.body).toBe('')
   })
 })
+
+describe('Word export', () => {
+  it('produces a valid .docx zip with the letter text', async () => {
+    const { renderDocx, crc32 } = await import('@root/docx')
+    const { letterToDocx } = await import('./letter')
+    expect(crc32(new TextEncoder().encode('123456789'))).toBe(0xcbf43926)
+    const l = { ...newLetter('fr', 'complaint', sender), registered: true, enclosures: 'Copie <reçu> & photos' }
+    const bytes = renderDocx(letterToDocx(l, sender), { title: 'x' })
+    expect([...bytes.slice(0, 4)]).toEqual([0x50, 0x4b, 0x03, 0x04])
+    const text = new TextDecoder().decode(bytes)
+    expect(text).toContain('word/document.xml')
+    expect(text).toContain('RECOMMANDÉ')
+    expect(text).toContain('Copie &lt;reçu&gt; &amp; photos')
+    expect(text).toContain('Laura Fontana')
+  })
+})

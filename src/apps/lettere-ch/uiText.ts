@@ -7,6 +7,9 @@ const it = {
   sampleConfirm: 'L’esempio sostituisce il mittente e la lettera attuali. Continuare?',
   print: 'Stampa A4',
   download: 'Scarica PDF',
+  downloadWord: 'Scarica Word',
+  exportTitle: 'Scarica la lettera',
+  exportHint: 'PDF per stampare o inviare; Word (.docx) per modificarla in Word, LibreOffice o Pages.',
   generating: 'Genero…',
   template: 'Modello',
   templates: {
@@ -20,7 +23,7 @@ const it = {
   sender: 'Mittente',
   recipient: 'Destinatario',
   letter: 'Lettera',
-  data: 'Dati locali',
+  data: 'Backup dei dati',
   name: 'Nome / Ditta',
   line2: 'Riga aggiuntiva',
   line2Hint: 'Reparto, c/o, casella postale… (facoltativo)',
@@ -51,7 +54,7 @@ const it = {
   clearConfirm: 'Cancellare mittente e lettera da questo browser? L’operazione non è reversibile.',
   importOk: 'Backup importato.',
   importError: 'File non valido o troppo grande.',
-  storageNote: 'Mittente e bozza sono salvati solo in questo browser (localStorage).',
+  storageNote: 'Non è la lettera: è una copia di mittente e bozza, per spostarli su un altro dispositivo. Tutto resta salvato solo in questo browser.',
   disclaimer: 'I modelli sono un aiuto pratico, non una consulenza legale. Verifica termini e scadenze del tuo contratto.',
 }
 
@@ -63,6 +66,9 @@ const de: UiText = {
   sampleConfirm: 'Das Beispiel ersetzt Absender und aktuellen Brief. Fortfahren?',
   print: 'A4 drucken',
   download: 'PDF herunterladen',
+  downloadWord: 'Word herunterladen',
+  exportTitle: 'Brief herunterladen',
+  exportHint: 'PDF zum Drucken oder Versenden; Word (.docx) zum Bearbeiten in Word, LibreOffice oder Pages.',
   generating: 'Wird erstellt…',
   template: 'Vorlage',
   templates: {
@@ -76,7 +82,7 @@ const de: UiText = {
   sender: 'Absender',
   recipient: 'Empfänger',
   letter: 'Brief',
-  data: 'Lokale Daten',
+  data: 'Daten-Backup',
   name: 'Name / Firma',
   line2: 'Zusatzzeile',
   line2Hint: 'Abteilung, c/o, Postfach… (optional)',
@@ -107,7 +113,7 @@ const de: UiText = {
   clearConfirm: 'Absender und Brief aus diesem Browser löschen? Dies kann nicht rückgängig gemacht werden.',
   importOk: 'Backup importiert.',
   importError: 'Ungültige oder zu grosse Datei.',
-  storageNote: 'Absender und Entwurf werden nur in diesem Browser gespeichert (localStorage).',
+  storageNote: 'Nicht der Brief: eine Kopie von Absender und Entwurf, um sie auf ein anderes Gerät zu übertragen. Alles bleibt nur in diesem Browser gespeichert.',
   disclaimer: 'Die Vorlagen sind eine praktische Hilfe, keine Rechtsberatung. Prüfe Fristen und Termine deines Vertrags.',
 }
 
@@ -117,6 +123,9 @@ const fr: UiText = {
   sampleConfirm: 'L’exemple remplace l’expéditeur et la lettre actuels. Continuer ?',
   print: 'Imprimer A4',
   download: 'Télécharger le PDF',
+  downloadWord: 'Télécharger Word',
+  exportTitle: 'Télécharger la lettre',
+  exportHint: 'PDF pour imprimer ou envoyer ; Word (.docx) pour la modifier dans Word, LibreOffice ou Pages.',
   generating: 'Génération…',
   template: 'Modèle',
   templates: {
@@ -130,7 +139,7 @@ const fr: UiText = {
   sender: 'Expéditeur',
   recipient: 'Destinataire',
   letter: 'Lettre',
-  data: 'Données locales',
+  data: 'Sauvegarde des données',
   name: 'Nom / Entreprise',
   line2: 'Ligne supplémentaire',
   line2Hint: 'Service, c/o, case postale… (facultatif)',
@@ -161,7 +170,7 @@ const fr: UiText = {
   clearConfirm: 'Effacer l’expéditeur et la lettre de ce navigateur ? Cette action est irréversible.',
   importOk: 'Sauvegarde importée.',
   importError: 'Fichier invalide ou trop volumineux.',
-  storageNote: 'L’expéditeur et le brouillon sont enregistrés uniquement dans ce navigateur (localStorage).',
+  storageNote: 'Ce n’est pas la lettre : c’est une copie de l’expéditeur et du brouillon, pour les transférer sur un autre appareil. Tout reste enregistré uniquement dans ce navigateur.',
   disclaimer: 'Les modèles sont une aide pratique, pas un conseil juridique. Vérifie les délais de ton contrat.',
 }
 
@@ -171,6 +180,9 @@ const en: UiText = {
   sampleConfirm: 'The example replaces the current sender and letter. Continue?',
   print: 'Print A4',
   download: 'Download PDF',
+  downloadWord: 'Download Word',
+  exportTitle: 'Download the letter',
+  exportHint: 'PDF to print or send; Word (.docx) to edit it in Word, LibreOffice or Pages.',
   generating: 'Generating…',
   template: 'Template',
   templates: {
@@ -184,7 +196,7 @@ const en: UiText = {
   sender: 'Sender',
   recipient: 'Recipient',
   letter: 'Letter',
-  data: 'Local data',
+  data: 'Data backup',
   name: 'Name / Company',
   line2: 'Extra line',
   line2Hint: 'Department, c/o, PO box… (optional)',
@@ -215,7 +227,7 @@ const en: UiText = {
   clearConfirm: 'Delete sender and letter from this browser? This cannot be undone.',
   importOk: 'Backup imported.',
   importError: 'Invalid or too large file.',
-  storageNote: 'Sender and draft are stored only in this browser (localStorage).',
+  storageNote: 'This is not the letter: it is a copy of sender and draft, to move them to another device. Everything stays stored only in this browser.',
   disclaimer: 'Templates are a practical aid, not legal advice. Check the notice periods in your contract.',
 }
 
@@ -225,6 +237,9 @@ const es: UiText = {
   sampleConfirm: 'El ejemplo reemplaza el remitente y la carta actuales. ¿Continuar?',
   print: 'Imprimir A4',
   download: 'Descargar PDF',
+  downloadWord: 'Descargar Word',
+  exportTitle: 'Descargar la carta',
+  exportHint: 'PDF para imprimir o enviar; Word (.docx) para editarla en Word, LibreOffice o Pages.',
   generating: 'Generando…',
   template: 'Plantilla',
   templates: {
@@ -238,7 +253,7 @@ const es: UiText = {
   sender: 'Remitente',
   recipient: 'Destinatario',
   letter: 'Carta',
-  data: 'Datos locales',
+  data: 'Backup de datos',
   name: 'Nombre / Empresa',
   line2: 'Línea adicional',
   line2Hint: 'Departamento, c/o, casilla postal… (opcional)',
@@ -269,7 +284,7 @@ const es: UiText = {
   clearConfirm: '¿Borrar remitente y carta de este navegador? No se puede deshacer.',
   importOk: 'Backup importado.',
   importError: 'Archivo inválido o demasiado grande.',
-  storageNote: 'El remitente y el borrador se guardan solo en este navegador (localStorage).',
+  storageNote: 'No es la carta: es una copia del remitente y el borrador, para pasarlos a otro dispositivo. Todo queda guardado solo en este navegador.',
   disclaimer: 'Las plantillas son una ayuda práctica, no asesoría legal. Revisa los plazos de tu contrato.',
 }
 

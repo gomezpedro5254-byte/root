@@ -7,6 +7,10 @@ import type { Dict } from './i18n'
 export interface RootApp {
   slug: string
   status: 'available' | 'planned'
+  /** 'game' = kids' games section of the home page. Default: tool. */
+  kind?: 'tool' | 'game'
+  /** Display name when it differs from "root / slug" (games). */
+  name?: string
   /** Folder of the app on the site (available apps only), e.g. 'qr-bill/'. */
   path?: string
   description: Dict<string>
@@ -53,6 +57,21 @@ export const ROOT_APPS: RootApp[] = [
       fr: 'Lettres formelles suisses (résiliations, réclamations, demandes)',
       es: 'Cartas formales suizas (bajas, reclamos, solicitudes)',
       en: 'Swiss formal letters (cancellations, complaints, requests)',
+    },
+  },
+  {
+    slug: 'puzlemagico',
+    name: 'PuzleMágico',
+    kind: 'game',
+    status: 'available',
+    // Separate repository (root-local/puzlemagico), served at the same origin.
+    path: 'puzlemagico/',
+    description: {
+      it: 'Puzzle e giochi con le tue foto, con voce e lingue per bambini',
+      de: 'Puzzles und Spiele mit deinen Fotos, mit Stimme, für Kinder',
+      fr: 'Puzzles et jeux avec tes photos, avec voix, pour les enfants',
+      es: 'Rompecabezas y juegos con tus fotos, con voz, para chicos',
+      en: 'Puzzles and games with your own photos, with voice, for kids',
     },
   },
   {

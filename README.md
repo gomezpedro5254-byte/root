@@ -9,6 +9,12 @@
 | **root / qr-bill** | Preventivi e fatture con Swiss QR-Bill | [/qr-bill/](https://root-local.github.io/qr-bill/) |
 | **root / lettere-ch** | Lettere formali svizzere (disdette, affitto, reclami, richieste) in IT / DE / FR / EN | [/lettere/](https://root-local.github.io/lettere/) |
 
+**Giochi per bambini** — senza pubblicità, senza account, senza raccolta di dati:
+
+| Gioco | Cosa fa | Link |
+|---|---|---|
+| **PuzleMágico** | Puzzle e giochi con le tue foto, con voce | [/puzlemagico/](https://root-local.github.io/puzlemagico/) · [repo](https://github.com/root-local/puzlemagico) |
+
 Ogni strumento si installa da solo (pulsante *Installa app*) e funziona anche offline.
 
 **root/** è un collettivo aperto che libera gli strumenti di tutti i giorni da abbonamenti, account obbligatori e raccolta di dati nel cloud.
@@ -45,7 +51,7 @@ Ogni strumento si installa da solo (pulsante *Installa app*) e funziona anche of
 - Lettera in **italiano, tedesco, francese o inglese**: cambiando lingua, il testo non modificato si traduce da solo.
 - Impaginazione svizzera: indirizzo nella finestra della busta (C5/C6), luogo e data, oggetto in grassetto, spazio per la firma, allegati, dicitura *Raccomandata*.
 - Segnala i campi `[tra parentesi quadre]` ancora da completare.
-- Stampa A4 e PDF vettoriale con lo stesso motore di qr-bill.
+- Stampa A4, PDF vettoriale e **Word (.docx)** modificabile, generati nel browser senza librerie esterne.
 
 ## Avvio rapido
 
