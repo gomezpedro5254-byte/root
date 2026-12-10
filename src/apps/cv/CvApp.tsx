@@ -5,7 +5,7 @@ import { PageSvg, PrintPages } from '@root/a4/PageSvg'
 import { downloadBlob, readJsonFile } from '@root/storage'
 import { todayIso } from '@root/date'
 import { DOCX_MIME, renderDocx } from '@root/docx'
-import { layoutCv } from './lib/layout'
+import { layoutCv, layoutCvAts } from './lib/layout'
 import { cvToDocx } from './lib/docx'
 import { CV_LABELS } from './lib/labels'
 import { emptyCv, newEntry, newLanguage, useCvStore } from './store'
@@ -138,12 +138,12 @@ export function CvApp() {
     setTimeout(() => setMessage(null), 3000)
   }
 
-  async function downloadPdf() {
+  async function downloadPdf(ats = false) {
     setBusy(true)
     try {
       const { renderPdf } = await import('@root/a4/pdf')
-      const bytes = await renderPdf(pages, { title, author: cv.name.trim(), creator: 'root / cv' })
-      downloadBlob(bytes as Uint8Array<ArrayBuffer>, `${fileName}.pdf`, 'application/pdf')
+      const bytes = await renderPdf(ats ? layoutCvAts(cv) : pages, { title, author: cv.name.trim(), creator: 'root / cv' })
+      downloadBlob(bytes as Uint8Array<ArrayBuffer>, `${fileName}${ats ? '-ats' : ''}.pdf`, 'application/pdf')
     } finally {
       setBusy(false)
     }
@@ -349,6 +349,15 @@ export function CvApp() {
               {t.exportHint} {cv.template === 'sidebar' ? t.wordNote : ''}
             </p>
             <div className="mt-3 flex flex-wrap gap-2">{exportButtons}</div>
+            <div className="mt-4 border-t border-grid pt-3">
+              <h3 className="text-sm font-bold tracking-wide uppercase">{t.atsTitle}</h3>
+              <p className="mt-1 text-xs text-muted">{t.atsHint}</p>
+              <div className="mt-3">
+                <Button onClick={() => void downloadPdf(true)} disabled={busy}>
+                  {t.atsButton}
+                </Button>
+              </div>
+            </div>
           </div>
         </aside>
       </div>

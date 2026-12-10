@@ -136,7 +136,8 @@ function nameBlock(f: Flow, cv: Cv, width: number) {
   }
 }
 
-function classic(cv: Cv): Page[] {
+/** `ats`: plain version for job portals that read CVs automatically (one column, no photo, no colour). */
+function classic(cv: Cv, ats = false): Page[] {
   const t = CV_LABELS[cv.lang]
   const doc = new Doc(() => {})
   const f = new Flow(doc, L, R - L)
@@ -145,12 +146,18 @@ function classic(cv: Cv): Page[] {
   if (cv.photo) f.ops.push({ t: 'image', x: R - photoW, y: TOP, w: photoW, h: photoW * PHOTO_RATIO, src: cv.photo })
   nameBlock(f, cv, textW)
   const contact = contactLines(cv)
-  if (contact.length) {
-    f.gap(1.5)
-    f.para(contact.join('  ·  '), 9, { width: textW })
-  }
   const personal = personalLines(cv.personal)
-  if (personal.length) f.para(personal.join('  ·  '), 9, { color: 'muted', width: textW })
+  if (ats) {
+    // One item per line: parsers find e-mail and phone reliably.
+    f.gap(1.5)
+    for (const c of [...contact, ...personal]) f.para(c, 10)
+  } else {
+    if (contact.length) {
+      f.gap(1.5)
+      f.para(contact.join('  ·  '), 9, { width: textW })
+    }
+    if (personal.length) f.para(personal.join('  ·  '), 9, { color: 'muted', width: textW })
+  }
   if (cv.photo) f.y = Math.max(f.y, TOP + photoW * PHOTO_RATIO)
   f.gap(4)
 
@@ -158,18 +165,19 @@ function classic(cv: Cv): Page[] {
     heading(f, t.profile, cv.accent, cv.lang)
     f.para(cv.summary, 10)
   }
-  entries(f, t.experience, cv.experience, cv, true)
-  entries(f, t.projects, cv.projects, cv, true, '  ·  ')
-  entries(f, t.education, cv.education, cv, true)
+  entries(f, t.experience, cv.experience, cv, !ats)
+  entries(f, t.projects, cv.projects, cv, !ats, '  ·  ')
+  entries(f, t.education, cv.education, cv, !ats)
   const skills = splitSkills(cv.skills)
   if (skills.length) {
     heading(f, t.skills, cv.accent, cv.lang)
-    f.para(skills.join('  ·  '), 10)
+    f.para(skills.join(ats ? ', ' : '  ·  '), 10)
   }
   const langs = cv.languages.filter((l) => l.name.trim())
   if (langs.length) {
     heading(f, t.languages, cv.accent, cv.lang)
-    for (const l of langs) {
+    if (ats) for (const l of langs) f.para([l.name.trim(), l.level.trim()].filter(Boolean).join(': '), 10)
+    else for (const l of langs) {
       f.ensure(lh(10))
       f.line(f.x, l.name, 10, { bold: true })
       if (l.level.trim()) {
@@ -237,6 +245,10 @@ function sidebar(cv: Cv): Page[] {
     for (const p of cv.extra.split('\n')) p.trim() ? main.para(p, 10) : main.gap(lh(10) / 2)
   }
   return doc.pages.length ? doc.pages : [doc.page(0)]
+}
+
+export function layoutCvAts(cv: Cv): Page[] {
+  return classic({ ...cv, photo: '', accent: false }, true)
 }
 
 export function layoutCv(cv: Cv): Page[] {

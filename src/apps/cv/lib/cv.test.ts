@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { documentXml, renderDocx } from '@root/docx'
-import { layoutCv } from './layout'
+import { layoutCv, layoutCvAts } from './layout'
 import { cvToDocx } from './docx'
 import { bullets, period, splitSkills } from './labels'
 import { emptyCv, parseBackup, parseCv, BACKUP_FORMAT } from '../store'
@@ -58,6 +58,19 @@ describe('root / cv', () => {
     }
     expect(texts(sample())).not.toContain('PROGETTI')
     expect(cvToDocx(sample({ projects: proj })).some((p) => p.runs.some((r) => r.text === 'PROGETTI'))).toBe(true)
+  })
+
+  it('makes a plain one-column version for job portals', () => {
+    const cv = sample({ template: 'sidebar', photo: JPEG, phone: '+41 79 000 00 00' })
+    const ops = layoutCvAts(cv).flatMap((p) => p.ops)
+    expect(ops.some((o) => o.t === 'image' || o.t === 'rect')).toBe(false)
+    expect(ops.some((o) => 'color' in o && o.color === 'accent')).toBe(false)
+    const t = ops.flatMap((o) => (o.t === 'text' ? [o.s] : []))
+    expect(t).toContain('+41 79 000 00 00')
+    expect(t).toContain('Esempio SA, Lugano · 2021 – oggi')
+    expect(t).toContain('Italiano: madrelingua')
+    // Every text line starts at one of two x positions (margin or bullet indent): a single column.
+    expect(new Set(ops.flatMap((o) => (o.t === 'text' ? [Math.round(o.x)] : []))).size).toBeLessThanOrEqual(2)
   })
 
   it('skips empty sections and keeps an empty CV on one page', () => {
