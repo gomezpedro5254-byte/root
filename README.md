@@ -10,6 +10,8 @@
 | **root / lettere-ch** | Lettere formali svizzere (disdette, affitto, reclami, richieste) in IT / DE / FR / EN | [/lettere/](https://root-local.github.io/lettere/) |
 | **root / scanner** | Scanner di documenti con la fotocamera: bordi automatici, raddrizzamento, filtri, PDF | [/scanner/](https://root-local.github.io/scanner/) |
 | **root / pdf** | Unire, riordinare, ruotare, separare, firmare e comprimere PDF senza caricarli | [/pdf/](https://root-local.github.io/pdf/) |
+| **root / filigrana** | Filigrana sulle copie dei documenti d’identità e copertura dei dati | [/filigrana/](https://root-local.github.io/filigrana/) |
+| **root / cv** | Curriculum vitae in PDF e Word, due modelli, 5 lingue | [/cv/](https://root-local.github.io/cv/) |
 
 **Giochi per bambini** — senza pubblicità, senza account, senza raccolta di dati:
 
@@ -70,6 +72,20 @@ Ogni strumento si installa da solo (pulsante *Installa app*) e funziona anche of
 - Compressione per scansioni e PDF con foto (se non riduce, non tocca il file).
 - I PDF protetti da password vengono segnalati, non aperti.
 
+## root / filigrana — cosa fa
+
+- Foto o PDF di passaporto, carta d’identità o permesso.
+- Scritta ripetuta in diagonale «COPIA · solo per … · data», colore, dimensione e intensità regolabili.
+- Rettangoli neri per coprire i dati che non servono (numero del documento, firma…).
+- Esporta un’immagine nuova (JPG o PDF): le zone nere non si possono togliere e i metadati GPS spariscono.
+
+## root / cv — cosa fa
+
+- Dati personali, foto facoltativa (ritaglio 4:5), profilo, esperienze, formazione, competenze, lingue.
+- Due modelli (classico, colonna laterale), titoli in rosso o neri, CV in IT / DE / FR / EN / ES.
+- PDF vettoriale, stampa A4 e Word (.docx, foto inclusa), senza filigrane né pagamenti.
+- Salvataggio automatico solo in questo browser, backup JSON.
+
 ## Avvio rapido
 
 Requisiti: **Node.js 20+** (consigliato 24).
@@ -124,7 +140,9 @@ src/
     ├── qr-bill/             fatture e preventivi (lib/ = logica pura testata)
     ├── lettere-ch/          lettere formali (templates.ts, lib/letter.ts)
     ├── scanner/             scanner (lib/image.ts = visione e filtri, testati)
-    └── pdf/                 strumenti PDF (lib/ops.ts = pdf-lib, lib/raster.ts = pdf.js)
+    ├── pdf/                 strumenti PDF (lib/ops.ts = pdf-lib, lib/raster.ts = pdf.js)
+    ├── filigrana/           filigrana (lib/watermark.ts = geometria testata)
+    └── cv/                  curriculum (lib/layout.ts = impaginazione A4, lib/docx.ts = Word)
 ```
 
 ## Contribuire

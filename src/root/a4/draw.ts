@@ -6,7 +6,7 @@ import type { QrMatrix } from './qr'
  * (live preview + print) and to PDF (download), so both are identical.
  */
 
-export type Color = 'ink' | 'muted' | 'line' | 'accent' | 'white'
+export type Color = 'ink' | 'muted' | 'line' | 'accent' | 'white' | 'band'
 
 export const COLORS: Record<Color, string> = {
   ink: '#111111',
@@ -14,6 +14,7 @@ export const COLORS: Record<Color, string> = {
   line: '#BDBDBD',
   accent: '#D52B1E',
   white: '#FFFFFF',
+  band: '#F1F1EF',
 }
 
 export type Op =
@@ -33,6 +34,8 @@ export type Op =
   | { t: 'corners'; x: number; y: number; w: number; h: number }
   /** Swiss QR code incl. the Swiss cross, `size` = side in mm without quiet zone. */
   | { t: 'qr'; x: number; y: number; size: number; matrix: QrMatrix }
+  /** Raster picture (JPEG or PNG data URL), drawn into the box. */
+  | { t: 'image'; x: number; y: number; w: number; h: number; src: string }
 
 export interface Page {
   ops: Op[]

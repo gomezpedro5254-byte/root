@@ -16,8 +16,10 @@ Le app root/ sono **siti statici senza backend**. Non esistono server, database 
 | GitHub Actions bloccate per SHA, permessi minimi, `persist-credentials: false` | `.github/workflows/` |
 | La CI (e il deploy) falliscono se il bundle contiene `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `sendBeacon`, o se una pagina non ha la CSP con `connect-src 'none'` | `scripts/check-no-network.mjs` |
 | **Unica eccezione al controllo:** Mozilla pdf.js (`vendor-pdfjs-*.js`, `pdf.worker.min-*.mjs`), usato da root / pdf per le anteprime. Contiene codice per scaricare PDF da URL che root/ non usa mai (i documenti gli arrivano sempre come byte, con WebAssembly disattivato); la CSP `connect-src 'none'` lo blocca comunque | `src/root/pdfjs.ts` |
-| root / scanner usa la fotocamera del telefono tramite il selettore di file del sistema (`capture`): la pagina non riceve mai accesso diretto alla fotocamera (`Permissions-Policy: camera=()` resta attivo) | `src/apps/scanner/` |
-| Scansioni e PDF aperti restano solo in memoria (mai salvati in `localStorage`) e spariscono chiudendo la scheda | `src/apps/scanner/`, `src/apps/pdf/` |
+| root / scanner e root / filigrana usano la fotocamera del telefono tramite il selettore di file del sistema (`capture`): la pagina non riceve mai accesso diretto alla fotocamera (`Permissions-Policy: camera=()` resta attivo) | `src/apps/scanner/`, `src/apps/filigrana/` |
+| Scansioni, PDF e documenti d’identità aperti restano solo in memoria (mai salvati in `localStorage`) e spariscono chiudendo la scheda | `src/apps/scanner/`, `src/apps/pdf/`, `src/apps/filigrana/` |
+| root / filigrana esporta sempre un’immagine nuova: le zone coperte non sono livelli rimovibili e i metadati EXIF (GPS) dell’originale non vengono copiati | `src/apps/filigrana/FiligranaApp.tsx` |
+| root / cv salva il CV (foto inclusa, max 400 KB, solo JPEG validato) solo in `localStorage` di questo browser | `src/apps/cv/store.ts` |
 
 **Limite noto:** GitHub Pages non permette header personalizzati, quindi lì `frame-ancestors` non si applica (la CSP via `<meta>` sì). Per la massima protezione usa Cloudflare Pages.
 

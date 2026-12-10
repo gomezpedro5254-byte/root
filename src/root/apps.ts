@@ -84,6 +84,30 @@ export const ROOT_APPS: RootApp[] = [
     },
   },
   {
+    slug: 'filigrana',
+    status: 'available',
+    path: 'filigrana/',
+    description: {
+      it: 'Filigrana sulle copie di passaporto e carta d’identità, e copertura dei dati che non servono',
+      de: 'Wasserzeichen auf Pass- und ID-Kopien, und Abdecken nicht benötigter Daten',
+      fr: 'Filigrane sur les copies de passeport et carte d’identité, et masquage des données inutiles',
+      es: 'Marca de agua en copias de pasaporte y documento, y tapar los datos que no hacen falta',
+      en: 'Watermark copies of your passport or ID card, and cover data that isn’t needed',
+    },
+  },
+  {
+    slug: 'cv',
+    status: 'available',
+    path: 'cv/',
+    description: {
+      it: 'Curriculum vitae in PDF e Word, gratis, senza account né pagamento al download',
+      de: 'Lebenslauf als PDF und Word, gratis, ohne Konto und ohne Bezahlung beim Download',
+      fr: 'CV en PDF et Word, gratuit, sans compte ni paiement au téléchargement',
+      es: 'Currículum en PDF y Word, gratis, sin cuenta ni pago al descargar',
+      en: 'CV in PDF and Word, free, with no account and no paywall at download',
+    },
+  },
+  {
     slug: 'puzlemagico',
     name: 'Mundo Mágico',
     kind: 'game',

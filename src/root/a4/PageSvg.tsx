@@ -53,6 +53,8 @@ function OpEl({ op }: { op: Op }) {
       ].join('')
       return <path d={d} fill="none" stroke={COLORS.ink} strokeWidth={0.25} />
     }
+    case 'image':
+      return <image href={op.src} x={op.x} y={op.y} width={op.w} height={op.h} preserveAspectRatio="xMidYMid slice" />
     case 'qr': {
       const m = op.size / op.matrix.size
       const d = qrRuns(op.matrix)
