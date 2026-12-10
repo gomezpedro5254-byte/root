@@ -35,6 +35,12 @@ Ogni strumento si installa da solo (pulsante *Installa app*) e funziona anche of
 2. **Gratuito e libero.** Codice aperto (MIT). Chiunque può usarlo, copiarlo e migliorarlo.
 3. **Tuo.** I dati restano nel tuo dispositivo. Esporti, importi e cancelli quando vuoi.
 
+## La valigetta e il backup
+
+- **Valigetta:** ognuno sceglie gli strumenti che usa ogni giorno («+ Valigetta» sulla home o dentro ogni strumento) e li ritrova in cima alla home, nell’ordine che vuole.
+- **Un’unica app:** installando root/ dalla home si ha una sola icona che apre direttamente la valigetta; i singoli strumenti restano installabili da soli.
+- **Backup di tutto:** dal piè di pagina («Backup»), un solo file con valigetta, dati di ogni strumento e allegati, cifrato con password. Si ripristina su un altro dispositivo in pochi secondi.
+
 ## root / qr-bill — cosa fa
 
 | | |

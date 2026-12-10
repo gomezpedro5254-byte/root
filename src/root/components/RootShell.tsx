@@ -4,6 +4,8 @@ import { LangContext, ROOT_STRINGS, UI_LANGS, type UiLang } from '../i18n'
 import { Button, Modal, Segmented } from './ui'
 import { SupportModal } from './SupportModal'
 import { InstallButton } from './InstallButton'
+import { KitButton } from './KitButton'
+import { BackupModal, SecurityNote } from './BackupModal'
 import { supportLinks } from '../support'
 
 /** Donations are shown only once at least one platform link is configured. */
@@ -32,6 +34,8 @@ export function RootShell({
   const s = ROOT_STRINGS[lang]
   const [aboutOpen, setAboutOpen] = useState(false)
   const [supportOpen, setSupportOpen] = useState(false)
+  const [backupOpen, setBackupOpen] = useState(false)
+  const inRegistry = !!app && ROOT_APPS.some((a) => a.slug === app && a.status === 'available')
 
   return (
     <LangContext.Provider value={lang}>
@@ -47,7 +51,8 @@ export function RootShell({
             </h1>
             <div className="ml-auto flex flex-wrap items-center gap-2">
               {actions}
-              {app && <InstallButton lang={lang} />}
+              {inRegistry && <KitButton slug={app!} rootPath={rootPath} lang={lang} />}
+              <InstallButton lang={lang} />
               <Button variant="ghost" onClick={() => setAboutOpen(true)} className="root-mono">
                 root/
               </Button>
@@ -80,6 +85,9 @@ export function RootShell({
                 {s.support}
               </button>
             )}
+            <button type="button" className="cursor-pointer text-muted underline-offset-2 hover:text-ink hover:underline" onClick={() => setBackupOpen(true)}>
+              {s.backup}
+            </button>
             <button type="button" className="cursor-pointer text-muted underline-offset-2 hover:text-ink hover:underline" onClick={() => setAboutOpen(true)}>
               {s.about} · {s.contribute}
             </button>
@@ -162,7 +170,10 @@ export function RootShell({
           )}
         </div>
         <p className="mt-5 border-t border-grid pt-3 text-xs text-muted">{s.privacyNote}</p>
+        <SecurityNote lang={lang} className="mt-3" />
       </Modal>
+
+      <BackupModal open={backupOpen} onClose={() => setBackupOpen(false)} lang={lang} />
 
       {HAS_SUPPORT && <SupportModal open={supportOpen} onClose={() => setSupportOpen(false)} lang={lang} />}
     </LangContext.Provider>

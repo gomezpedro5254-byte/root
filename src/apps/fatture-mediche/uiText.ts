@@ -389,7 +389,7 @@ const es: Strings = {
     out: 'No cubierta (dentista, anteojos…)',
   },
   kindsShort: { garant: 'Reembolso', payant: 'Paga la caja', out: 'No cubierta' },
-  kindHint: 'En la factura: «Tiers garant» = pagás vos; «Tiers payant» = paga la caja y después te cobra tu parte.',
+  kindHint: 'En la factura: «Tiers garant» = pagas tú; «Tiers payant» = paga la caja y después te cobra tu parte.',
   attach: 'Adjuntar foto o PDF',
   attached: (n) => (n === 1 ? '1 archivo adjunto' : `${n} archivos adjuntos`),
   note: 'Nota (opcional)',
@@ -432,7 +432,7 @@ const es: Strings = {
     'Los gastos médicos a tu cargo (franquicia, 10 % y gastos no cubiertos) se pueden deducir en la parte que supera el 5 % del ingreso neto (impuesto federal; los cantones tienen reglas parecidas). El «Total para impuestos» es la cifra que necesitás.',
   disclaimer:
     'Estimación según el seguro básico suizo (LAMal/KVG): primero la franquicia, después el 10 % hasta 700 CHF por año (350 para niños). No incluye el aporte hospitalario diario ni el 20 % de algunos medicamentos. Vale lo que diga la liquidación de tu caja de salud.',
-  autosave: 'Se guarda solo en este navegador, adjuntos incluidos: no tenés que hacer nada.',
+  autosave: 'Se guarda solo en este navegador, adjuntos incluidos: no tienes que hacer nada.',
   moveDevice: 'Pasar a otro dispositivo',
   exportJson: 'Exportar backup JSON',
   importJson: 'Importar JSON',
@@ -444,7 +444,7 @@ const es: Strings = {
   whyTitle: 'Por qué local',
   why: [
     'Las facturas médicas dicen mucho de tu salud: médicos, tratamientos, remedios. Son datos que no tienen por qué terminar en servidores de otro.',
-    'Entre franquicia, copago y facturas que pagás vos o la caja, es fácil perder la cuenta: cuánto te tienen que devolver, qué ya mandaste, cuánto podés deducir de impuestos.',
+    'Entre franquicia, copago y facturas que pagas tú o la caja, es fácil perder la cuenta: cuánto te tienen que devolver, qué ya mandaste, cuánto puedes deducir de impuestos.',
     'root / fatture-mediche guarda todo en tu navegador, adjuntos incluidos: sin cuenta, sin nube, gratis para siempre.',
   ],
   sample: {

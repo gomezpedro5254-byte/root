@@ -538,7 +538,7 @@ const es: Strings = {
   clearConfirm: '¿Borrar el CV de este navegador? No se puede deshacer.',
   importOk: 'Backup importado.',
   importError: 'Archivo inválido o demasiado grande.',
-  autosave: 'Se guarda solo en este navegador: no tenés que hacer nada.',
+  autosave: 'Se guarda solo en este navegador: no tienes que hacer nada.',
   moveDevice: 'Pasar a otro dispositivo',
   storageNote: 'El CV se guarda solo en este navegador. El backup sirve para pasarlo a otro dispositivo.',
   preview: 'Vista previa A4',

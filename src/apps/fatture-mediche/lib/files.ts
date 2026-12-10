@@ -35,3 +35,14 @@ export const putFile = (id: string, blob: Blob) => tx('readwrite', (s) => s.put(
 export const getFile = (id: string) => tx<Blob | undefined>('readonly', (s) => s.get(id) as IDBRequest<Blob | undefined>)
 export const deleteFile = (id: string) => tx('readwrite', (s) => s.delete(id)).then(() => undefined)
 export const clearFiles = () => tx('readwrite', (s) => s.clear()).then(() => undefined)
+
+/** Every stored attachment, for the root/ master backup. */
+export async function listFiles(): Promise<[string, Blob][]> {
+  const keys = await tx<IDBValidKey[]>('readonly', (s) => s.getAllKeys())
+  const out: [string, Blob][] = []
+  for (const k of keys) {
+    const b = typeof k === 'string' ? await getFile(k) : undefined
+    if (b instanceof Blob) out.push([k as string, b])
+  }
+  return out
+}

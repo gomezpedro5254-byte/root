@@ -20,6 +20,9 @@ Le app root/ sono **siti statici senza backend**. Non esistono server, database 
 | Scansioni, PDF e documenti d’identità aperti restano solo in memoria (mai salvati in `localStorage`) e spariscono chiudendo la scheda | `src/apps/scanner/`, `src/apps/pdf/`, `src/apps/filigrana/` |
 | root / filigrana esporta sempre un’immagine nuova: le zone coperte non sono livelli rimovibili e i metadati EXIF (GPS) dell’originale non vengono copiati | `src/apps/filigrana/FiligranaApp.tsx` |
 | root / fatture-mediche salva fatture e persone in `localStorage` e gli allegati (foto/PDF, max 15 MB) in IndexedDB di questo browser; il CSV esportato neutralizza le formule (`=`, `+`, `-`, `@`) | `src/apps/fatture-mediche/` |
+| Backup di tutto root/: cifrato di default con password (AES-GCM 256, chiave PBKDF2-SHA256 con 600 000 iterazioni e sale casuale, Web Crypto del browser); in ripristino si accettano solo chiavi `root/` con JSON valido e allegati PDF/immagine con id sicuri, poi ogni strumento rivalida i suoi dati. Senza la password il file non si può aprire né recuperare | `src/root/backup.ts` |
+| Valigetta: solo l’elenco degli strumenti scelti, in `localStorage` (`root/settings/kit`) | `src/root/kit.ts` |
+| Limite onesto: root/ non può proteggere i dati da un dispositivo compromesso (malware, spyware) o usato da altri; lo diciamo nell’interfaccia | `src/root/components/BackupModal.tsx` |
 | root / cv salva il CV (foto inclusa, max 400 KB, solo JPEG validato) solo in `localStorage` di questo browser | `src/apps/cv/store.ts` |
 
 **Limite noto:** GitHub Pages non permette header personalizzati, quindi lì `frame-ancestors` non si applica (la CSP via `<meta>` sì). Per la massima protezione usa Cloudflare Pages.

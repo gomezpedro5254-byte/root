@@ -292,7 +292,7 @@ const es: UiText = {
   clearConfirm: '¿Borrar remitente y carta de este navegador? No se puede deshacer.',
   importOk: 'Backup importado.',
   importError: 'Archivo inválido o demasiado grande.',
-  autosave: 'Se guarda solo en este navegador: no tenés que hacer nada.',
+  autosave: 'Se guarda solo en este navegador: no tienes que hacer nada.',
   moveDevice: 'Pasar a otro dispositivo',
   storageNote: 'No es la carta: es una copia del remitente y el borrador, para pasarlos a otro dispositivo. Todo queda guardado solo en este navegador.',
   disclaimer: 'Las plantillas son una ayuda práctica, no asesoría legal. Revisa los plazos de tu contrato.',
