@@ -8,6 +8,8 @@
  */
 const CACHE = 'root-__VERSION__'
 const PRECACHE = __PRECACHE__
+// Survives site updates: these files change only with a new Tesseract version.
+const TESS_CACHE = 'root-tess-7.0.0'
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -22,7 +24,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('root-') && k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('root-') && k !== CACHE && k !== TESS_CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   )
 })
@@ -48,6 +50,25 @@ self.addEventListener('fetch', (event) => {
             .match(url.origin + url.pathname, { ignoreSearch: true })
             .then((hit) => hit || caches.match('./', { ignoreSearch: true })),
         ),
+    )
+    return
+  }
+
+  // Text-recognition files of root / cuaderno (large, not precached):
+  // kept after their first use so reading photos also works offline.
+  if (url.pathname.includes('/cuaderno/tess/')) {
+    event.respondWith(
+      caches.match(req, { ignoreSearch: true }).then(
+        (hit) =>
+          hit ||
+          fetch(req).then((res) => {
+            if (res.ok) {
+              const copy = res.clone()
+              caches.open(TESS_CACHE).then((c) => c.put(req, copy))
+            }
+            return res
+          }),
+      ),
     )
     return
   }

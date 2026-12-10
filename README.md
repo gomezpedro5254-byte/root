@@ -13,6 +13,7 @@
 | **root / filigrana** | Filigrana sulle copie dei documenti d’identità e copertura dei dati | [/filigrana/](https://root-local.github.io/filigrana/) |
 | **root / cv** | Curriculum vitae in PDF e Word, due modelli, 5 lingue | [/cv/](https://root-local.github.io/cv/) |
 | **root / fatture-mediche** | Fatture mediche, franchigia, rimborsi della cassa malati e totale per le imposte | [/fatture-mediche/](https://root-local.github.io/fatture-mediche/) |
+| **root / cuaderno** | Il quaderno del locale: cassa, spese e fatture (anche da foto o PDF), scorte, fornitori, costi dei prodotti e rapporti | [/cuaderno/](https://root-local.github.io/cuaderno/) |
 
 **Giochi per bambini** — senza pubblicità, senza account, senza raccolta di dati:
 
@@ -102,6 +103,18 @@ Ogni strumento si installa da solo (pulsante *Installa app*) e funziona anche of
 - Totale per la dichiarazione d’imposta; esportazione CSV o ZIP con tutti gli allegati.
 - Dati in `localStorage`, allegati in IndexedDB: tutto resta nel browser.
 
+## root / cuaderno — cosa fa
+
+Per pizzerie, bar, take-away e piccoli locali: tutto quello che serve ogni giorno, senza account né abbonamento.
+
+- **Cassa**: chiusura del giorno (tavolo, asporto, contanti), carta/TWINT e contanti attesi in cassa calcolati da soli; giorni mancanti segnalati.
+- **Spese e fatture**: da foto o PDF legge fornitore, totale, data, scadenza e numero (Tesseract.js, nel browser); fatture da pagare con le scadenze.
+- **Spesa**: scorte (c’è / poco / finito), lista della spesa per fornitore, messaggio d’ordine pronto per WhatsApp, email o telefono.
+- **Costi**: costo degli ingredienti di ogni prodotto e peso sul prezzo senza IVA.
+- **Rapporti** settimana e mese (IVA 8,1 % / 2,6 %), riassunto da copiare, domande veloci.
+- Copia di sicurezza propria (compatibile con le copie dell’app Cuaderno originale) e inclusa nel backup di root/. 5 lingue.
+- Le foto non si salvano: si tiene solo il testo letto. Niente dettatura vocale (nei browser manda l’audio a un servizio esterno).
+
 ## Avvio rapido
 
 Requisiti: **Node.js 20+** (consigliato 24).
@@ -159,7 +172,8 @@ src/
     ├── pdf/                 strumenti PDF (lib/ops.ts = pdf-lib, lib/raster.ts = pdf.js)
     ├── filigrana/           filigrana (lib/watermark.ts = geometria testata)
     ├── cv/                  curriculum (lib/layout.ts = impaginazione A4, lib/docx.ts = Word)
-    └── fatture-mediche/     fatture mediche (lib/calc.ts = franchigia e 10 %, testati)
+    ├── fatture-mediche/     fatture mediche (lib/calc.ts = franchigia e 10 %, testati)
+    └── cuaderno/            quaderno del locale (lib/calc.ts, lib/parse.ts testati; lib/ocr.ts = Tesseract.js)
 ```
 
 ## Contribuire

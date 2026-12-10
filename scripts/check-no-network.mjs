@@ -4,11 +4,14 @@
 // Mozilla pdf.js (vendor-pdfjs-*, pdf.worker.min-*) is the only exception to
 // check 1: it contains code to download PDFs from URLs, which root/ never uses
 // (documents are always passed as bytes) and which the CSP blocks anyway.
+// Tesseract.js (vendor-tesseract-*) is the second one: it can load images from
+// URLs, which root / cuaderno never does (it passes canvases). Its worker and
+// language files live in dist/cuaderno/tess/ and only load files of this site.
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 
 const NETWORK = /fetch\(|XMLHttpRequest|sendBeacon|new WebSocket|EventSource\(/
-const ALLOWED_VENDOR = /^(vendor-pdfjs-[\w-]+\.js|pdf\.worker\.min-[\w-]+\.mjs)$/
+const ALLOWED_VENDOR = /^(vendor-pdfjs-[\w-]+\.js|vendor-tesseract-[\w-]+\.js|pdf\.worker\.min-[\w-]+\.mjs)$/
 let failed = false
 
 for (const f of readdirSync('dist/assets')) {
@@ -31,4 +34,4 @@ for (const page of pages) {
 }
 
 if (failed) process.exit(1)
-console.log(`OK: no network APIs outside pdf.js; CSP present on ${pages.length} pages.`)
+console.log(`OK: no network APIs outside pdf.js and Tesseract.js; CSP present on ${pages.length} pages.`)

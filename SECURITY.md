@@ -16,6 +16,8 @@ Le app root/ sono **siti statici senza backend**. Non esistono server, database 
 | GitHub Actions bloccate per SHA, permessi minimi, `persist-credentials: false` | `.github/workflows/` |
 | La CI (e il deploy) falliscono se il bundle contiene `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `sendBeacon`, o se una pagina non ha la CSP con `connect-src 'none'` | `scripts/check-no-network.mjs` |
 | **Unica eccezione al controllo:** Mozilla pdf.js (`vendor-pdfjs-*.js`, `pdf.worker.min-*.mjs`), usato da root / pdf per le anteprime. Contiene codice per scaricare PDF da URL che root/ non usa mai (i documenti gli arrivano sempre come byte, con WebAssembly disattivato); la CSP `connect-src 'none'` lo blocca comunque | `src/root/pdfjs.ts` |
+| **Seconda eccezione:** Tesseract.js (`vendor-tesseract-*.js`), usato da root / cuaderno per leggere il testo di foto e PDF. Worker, motore WebAssembly e lingue (it/de/fr) sono serviti **dallo stesso sito** (`/cuaderno/tess/`), caricati solo quando si legge una foto e tenuti nella cache del service worker; il worker gira con `workerBlobURL: false` (niente blob) e `cacheMethod: 'none'`. La pagina resta con `connect-src 'none'`. Le foto non vengono salvate: si conserva solo il testo letto | `src/apps/cuaderno/lib/ocr.ts`, `vite.config.ts` |
+| root / cuaderno salva cassa, spese, scorte, fornitori e prodotti solo in `localStorage`; i link WhatsApp/email per gli ordini si aprono solo quando li tocchi tu. Niente dettatura vocale (la Web Speech API dei browser invia l’audio a servizi esterni) | `src/apps/cuaderno/` |
 | root / scanner e root / filigrana usano la fotocamera del telefono tramite il selettore di file del sistema (`capture`): la pagina non riceve mai accesso diretto alla fotocamera (`Permissions-Policy: camera=()` resta attivo) | `src/apps/scanner/`, `src/apps/filigrana/` |
 | Scansioni, PDF e documenti d’identità aperti restano solo in memoria (mai salvati in `localStorage`) e spariscono chiudendo la scheda | `src/apps/scanner/`, `src/apps/pdf/`, `src/apps/filigrana/` |
 | root / filigrana esporta sempre un’immagine nuova: le zone coperte non sono livelli rimovibili e i metadati EXIF (GPS) dell’originale non vengono copiati | `src/apps/filigrana/FiligranaApp.tsx` |
@@ -24,6 +26,8 @@ Le app root/ sono **siti statici senza backend**. Non esistono server, database 
 | Valigetta: solo l’elenco degli strumenti scelti, in `localStorage` (`root/settings/kit`) | `src/root/kit.ts` |
 | Limite onesto: root/ non può proteggere i dati da un dispositivo compromesso (malware, spyware) o usato da altri; lo diciamo nell’interfaccia | `src/root/components/BackupModal.tsx` |
 | root / cv salva il CV (foto inclusa, max 400 KB, solo JPEG validato) solo in `localStorage` di questo browser | `src/apps/cv/store.ts` |
+
+**Cloudflare / Netlify:** `public/_headers` dà a `/cuaderno/tess/*` una CSP propria (`script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'`) perché il worker possa caricare i suoi file dallo stesso sito; su Netlify, che non toglie gli header, va verificato.
 
 **Limite noto:** GitHub Pages non permette header personalizzati, quindi lì `frame-ancestors` non si applica (la CSP via `<meta>` sì). Per la massima protezione usa Cloudflare Pages.
 

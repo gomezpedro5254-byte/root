@@ -135,6 +135,18 @@ export const ROOT_APPS: RootApp[] = [
     },
   },
   {
+    slug: 'cuaderno',
+    status: 'available',
+    path: 'cuaderno/',
+    description: {
+      it: 'Il quaderno del locale: cassa, spese e fatture, scorte, fornitori, costi dei prodotti e rapporti',
+      de: 'Das Heft für dein Lokal: Kasse, Ausgaben und Rechnungen, Vorräte, Lieferanten, Produktkosten und Berichte',
+      fr: 'Le cahier de ton établissement : caisse, dépenses et factures, stocks, fournisseurs, coûts des produits et rapports',
+      es: 'El cuaderno del local: caja, gastos y facturas, stock, proveedores, costos de los productos y reportes',
+      en: 'The notebook for your food business: till, expenses and invoices, stock, suppliers, product costs and reports',
+    },
+  },
+  {
     slug: 'spese',
     status: 'planned',
     description: {
