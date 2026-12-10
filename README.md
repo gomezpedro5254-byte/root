@@ -14,6 +14,7 @@
 | **root / cv** | Curriculum vitae in PDF e Word, due modelli, 5 lingue | [/cv/](https://root-local.github.io/cv/) |
 | **root / fatture-mediche** | Fatture mediche, franchigia, rimborsi della cassa malati e totale per le imposte | [/fatture-mediche/](https://root-local.github.io/fatture-mediche/) |
 | **root / cuaderno** | Il quaderno del locale: cassa, spese e fatture (anche da foto o PDF), scorte, fornitori, costi dei prodotti e rapporti | [/cuaderno/](https://root-local.github.io/cuaderno/) |
+| **root / agenda** | L’agenda di chi accudisce bambini: giornata, avvisi, note scritte a mano o foto di fogli, ore e incassi in CHF calcolati dall’agenda | [/agenda/](https://root-local.github.io/agenda/) |
 
 **Giochi per bambini** — senza pubblicità, senza account, senza raccolta di dati:
 

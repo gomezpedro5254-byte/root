@@ -1,10 +1,12 @@
 import { clearFiles, listFiles, MAX_FILE_BYTES, putFile } from '../apps/fatture-mediche/lib/files'
+import { clearImages, listImages, putImage } from '../apps/agenda/lib/files'
 import { isRecord } from './storage'
 
 /**
  * Master backup of everything root/ keeps in this browser:
  * - every localStorage key under "root/" (toolkit, language, each tool's data);
- * - the attachments of root / fatture-mediche (IndexedDB).
+ * - the attachments of root / fatture-mediche and the note images of root / agenda (IndexedDB;
+ *   agenda's ids are prefixed with AGENDA_PREFIX in the file).
  *
  * With a password the content is encrypted with AES-GCM 256, key derived with
  * PBKDF2-SHA256 (600 000 rounds, random salt). All of it runs in the browser
@@ -17,6 +19,7 @@ const PREFIX = 'root/'
 const ITERATIONS = 600_000
 const MAX_FILES = 2000
 const ID_RE = /^[\w-]{1,80}$/
+export const AGENDA_PREFIX = 'agenda--'
 
 interface Payload {
   storage: Record<string, string>
@@ -89,6 +92,8 @@ async function collect(): Promise<Payload> {
   const files: Payload['files'] = []
   for (const [id, blob] of await listFiles().catch(() => [] as [string, Blob][]))
     files.push({ id, type: blob.type, data: toB64(new Uint8Array(await blob.arrayBuffer())) })
+  for (const [id, blob] of await listImages().catch(() => [] as [string, Blob][]))
+    files.push({ id: AGENDA_PREFIX + id, type: blob.type, data: toB64(new Uint8Array(await blob.arrayBuffer())) })
   return { storage, files }
 }
 
@@ -154,5 +159,10 @@ export async function restoreBackup(p: Payload): Promise<void> {
   for (const k of rootKeys()) localStorage.removeItem(k)
   for (const [k, v] of Object.entries(p.storage)) localStorage.setItem(k, v)
   await clearFiles().catch(() => {})
-  for (const f of p.files) await putFile(f.id, new Blob([fromB64(f.data) as BlobPart], { type: f.type }))
+  await clearImages().catch(() => {})
+  for (const f of p.files) {
+    const blob = new Blob([fromB64(f.data) as BlobPart], { type: f.type })
+    if (f.id.startsWith(AGENDA_PREFIX)) await putImage(f.id.slice(AGENDA_PREFIX.length), blob)
+    else await putFile(f.id, blob)
+  }
 }

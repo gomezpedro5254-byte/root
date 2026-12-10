@@ -55,6 +55,7 @@ const PAGES = [
   { name: 'cv', html: 'cv/index.html', url: 'cv/' },
   { name: 'fatture-mediche', html: 'fatture-mediche/index.html', url: 'fatture-mediche/' },
   { name: 'cuaderno', html: 'cuaderno/index.html', url: 'cuaderno/' },
+  { name: 'agenda', html: 'agenda/index.html', url: 'agenda/' },
 ]
 
 /**

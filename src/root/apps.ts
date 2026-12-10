@@ -147,6 +147,18 @@ export const ROOT_APPS: RootApp[] = [
     },
   },
   {
+    slug: 'agenda',
+    status: 'available',
+    path: 'agenda/',
+    description: {
+      it: 'L’agenda di chi accudisce bambini: la giornata, gli avvisi, le note scritte a mano, le ore e gli incassi',
+      de: 'Die Agenda für die Kinderbetreuung: Tagesablauf, Erinnerungen, handschriftliche Notizen, Stunden und Bezahlungen',
+      fr: 'L’agenda de la garde d’enfants : la journée, les rappels, les notes manuscrites, les heures et les paiements',
+      es: 'La agenda de quien cuida chicos: el día, los avisos, las notas a mano, las horas y los cobros',
+      en: 'The diary for looking after children: the day, reminders, handwritten notes, hours and payments',
+    },
+  },
+  {
     slug: 'spese',
     status: 'planned',
     description: {
