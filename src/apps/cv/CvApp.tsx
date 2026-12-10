@@ -181,7 +181,7 @@ export function CvApp() {
     <RootShell app="cv" lang={lang} onLangChange={store.setLang} actions={actions}>
       <div className="root-no-print border-b border-grid bg-surface">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-3 px-4 py-2.5 lg:px-6">
-          <p className="text-sm text-muted">{t.exportHint}</p>
+          <p className="text-sm text-muted">{t.autosave}</p>
           <div className="ml-auto flex flex-wrap gap-2">{exportButtons}</div>
         </div>
       </div>
@@ -277,7 +277,9 @@ export function CvApp() {
             <TextArea label={t.extra} hint={t.extraHint} rows={3} maxLength={3000} value={cv.extra} onChange={(extra) => set({ extra })} />
           </Section>
 
-          <Section index="09" title={t.data}>
+          <details className="border-t border-grid py-4 text-sm">
+            <summary className="cursor-pointer text-muted hover:text-ink">{t.moveDevice}</summary>
+            <div className="mt-3">
             <div className="flex flex-wrap gap-2">
               <Button onClick={() => downloadBlob(JSON.stringify(store.exportBackup(), null, 2), `root-cv-backup-${todayIso()}.json`, 'application/json')}>{t.exportJson}</Button>
               <Button onClick={() => fileRef.current?.click()}>{t.importJson}</Button>
@@ -308,7 +310,8 @@ export function CvApp() {
               </p>
             )}
             <p className="mt-3 text-xs text-muted">{t.storageNote}</p>
-          </Section>
+          </div>
+          </details>
 
           <section className="border-t border-ink pt-5">
             <h2 className="root-label mb-3">{t.whyTitle}</h2>

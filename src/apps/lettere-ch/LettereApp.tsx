@@ -143,6 +143,7 @@ export function LettereApp() {
       <div className="root-no-print border-b border-grid bg-surface">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-3 px-4 py-2.5 lg:px-6">
           <p className={`text-sm ${open > 0 ? 'text-accent' : 'font-bold'}`}>{open > 0 ? t.placeholders(open) : t.ready}</p>
+          <p className="text-xs text-muted">{t.autosave}</p>
           <div className="ml-auto flex flex-wrap gap-2">{exportButtons}</div>
         </div>
       </div>
@@ -209,7 +210,9 @@ export function LettereApp() {
             </div>
           </Section>
 
-          <Section index="05" title={t.data}>
+          <details className="border-t border-grid py-4 text-sm">
+            <summary className="cursor-pointer text-muted hover:text-ink">{t.moveDevice}</summary>
+            <div className="mt-3">
             <div className="flex flex-wrap gap-2">
               <Button
                 onClick={() =>
@@ -254,7 +257,8 @@ export function LettereApp() {
               </p>
             )}
             <p className="mt-3 text-xs text-muted">{t.storageNote}</p>
-          </Section>
+          </div>
+          </details>
         </form>
 
         <aside className="py-5 lg:sticky lg:top-14 lg:max-h-[calc(100dvh-3.5rem)] lg:self-start lg:overflow-y-auto">

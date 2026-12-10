@@ -54,6 +54,8 @@ const it = {
   clearConfirm: 'Cancellare mittente e lettera da questo browser? L’operazione non è reversibile.',
   importOk: 'Backup importato.',
   importError: 'File non valido o troppo grande.',
+  autosave: 'Si salva da solo in questo browser: non devi fare nulla.',
+  moveDevice: 'Spostare su un altro dispositivo',
   storageNote: 'Non è la lettera: è una copia di mittente e bozza, per spostarli su un altro dispositivo. Tutto resta salvato solo in questo browser.',
   disclaimer: 'I modelli sono un aiuto pratico, non una consulenza legale. Verifica termini e scadenze del tuo contratto.',
 }
@@ -113,6 +115,8 @@ const de: UiText = {
   clearConfirm: 'Absender und Brief aus diesem Browser löschen? Dies kann nicht rückgängig gemacht werden.',
   importOk: 'Backup importiert.',
   importError: 'Ungültige oder zu grosse Datei.',
+  autosave: 'Wird automatisch in diesem Browser gespeichert: du musst nichts tun.',
+  moveDevice: 'Auf ein anderes Gerät übertragen',
   storageNote: 'Nicht der Brief: eine Kopie von Absender und Entwurf, um sie auf ein anderes Gerät zu übertragen. Alles bleibt nur in diesem Browser gespeichert.',
   disclaimer: 'Die Vorlagen sind eine praktische Hilfe, keine Rechtsberatung. Prüfe Fristen und Termine deines Vertrags.',
 }
@@ -170,6 +174,8 @@ const fr: UiText = {
   clearConfirm: 'Effacer l’expéditeur et la lettre de ce navigateur ? Cette action est irréversible.',
   importOk: 'Sauvegarde importée.',
   importError: 'Fichier invalide ou trop volumineux.',
+  autosave: 'Enregistré automatiquement dans ce navigateur : rien à faire.',
+  moveDevice: 'Transférer sur un autre appareil',
   storageNote: 'Ce n’est pas la lettre : c’est une copie de l’expéditeur et du brouillon, pour les transférer sur un autre appareil. Tout reste enregistré uniquement dans ce navigateur.',
   disclaimer: 'Les modèles sont une aide pratique, pas un conseil juridique. Vérifie les délais de ton contrat.',
 }
@@ -227,6 +233,8 @@ const en: UiText = {
   clearConfirm: 'Delete sender and letter from this browser? This cannot be undone.',
   importOk: 'Backup imported.',
   importError: 'Invalid or too large file.',
+  autosave: 'Saved automatically in this browser: nothing to do.',
+  moveDevice: 'Move to another device',
   storageNote: 'This is not the letter: it is a copy of sender and draft, to move them to another device. Everything stays stored only in this browser.',
   disclaimer: 'Templates are a practical aid, not legal advice. Check the notice periods in your contract.',
 }
@@ -284,6 +292,8 @@ const es: UiText = {
   clearConfirm: '¿Borrar remitente y carta de este navegador? No se puede deshacer.',
   importOk: 'Backup importado.',
   importError: 'Archivo inválido o demasiado grande.',
+  autosave: 'Se guarda solo en este navegador: no tenés que hacer nada.',
+  moveDevice: 'Pasar a otro dispositivo',
   storageNote: 'No es la carta: es una copia del remitente y el borrador, para pasarlos a otro dispositivo. Todo queda guardado solo en este navegador.',
   disclaimer: 'Las plantillas son una ayuda práctica, no asesoría legal. Revisa los plazos de tu contrato.',
 }
