@@ -124,13 +124,14 @@ export const ROOT_APPS: RootApp[] = [
   },
   {
     slug: 'fatture-mediche',
-    status: 'planned',
+    status: 'available',
+    path: 'fatture-mediche/',
     description: {
-      it: 'Archivio e rimborsi delle fatture mediche',
-      de: 'Archiv und Rückerstattung von Arztrechnungen',
-      fr: 'Archive et remboursements des factures médicales',
-      es: 'Archivo y reembolsos de facturas médicas',
-      en: 'Medical bills archive and reimbursements',
+      it: 'Fatture mediche, franchigia e rimborsi della cassa malati, con il totale per le imposte',
+      de: 'Arztrechnungen, Franchise und Rückerstattungen der Krankenkasse, mit Total für die Steuern',
+      fr: 'Factures médicales, franchise et remboursements de la caisse maladie, avec le total pour les impôts',
+      es: 'Facturas médicas, franquicia y reembolsos de la caja de salud, con el total para impuestos',
+      en: 'Medical bills, deductible and insurer refunds, with the total for your tax return',
     },
   },
   {

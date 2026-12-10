@@ -12,6 +12,7 @@
 | **root / pdf** | Unire, riordinare, ruotare, separare, firmare e comprimere PDF senza caricarli | [/pdf/](https://root-local.github.io/pdf/) |
 | **root / filigrana** | Filigrana sulle copie dei documenti d’identità e copertura dei dati | [/filigrana/](https://root-local.github.io/filigrana/) |
 | **root / cv** | Curriculum vitae in PDF e Word, due modelli, 5 lingue | [/cv/](https://root-local.github.io/cv/) |
+| **root / fatture-mediche** | Fatture mediche, franchigia, rimborsi della cassa malati e totale per le imposte | [/fatture-mediche/](https://root-local.github.io/fatture-mediche/) |
 
 **Giochi per bambini** — senza pubblicità, senza account, senza raccolta di dati:
 
@@ -86,6 +87,15 @@ Ogni strumento si installa da solo (pulsante *Installa app*) e funziona anche of
 - PDF vettoriale, stampa A4 e Word (.docx, foto inclusa), senza filigrane né pagamenti.
 - Salvataggio automatico solo in questo browser, backup JSON.
 
+## root / fatture-mediche — cosa fa
+
+- Persone della famiglia, adulti o bambini, con la franchigia scelta per ogni anno.
+- Fatture con data, fornitore, importo e chi paga (Tiers garant, Tiers payant, non coperta), foto o PDF allegati.
+- Calcolo LAMal: franchigia, poi 10 % fino a 700 CHF (350 per i bambini), in ordine di data; rimborso atteso e ricevuto, quota da pagare alla cassa.
+- Promemoria: fatture da pagare, da inviare alla cassa, rimborsi mancanti.
+- Totale per la dichiarazione d’imposta; esportazione CSV o ZIP con tutti gli allegati.
+- Dati in `localStorage`, allegati in IndexedDB: tutto resta nel browser.
+
 ## Avvio rapido
 
 Requisiti: **Node.js 20+** (consigliato 24).
@@ -142,7 +152,8 @@ src/
     ├── scanner/             scanner (lib/image.ts = visione e filtri, testati)
     ├── pdf/                 strumenti PDF (lib/ops.ts = pdf-lib, lib/raster.ts = pdf.js)
     ├── filigrana/           filigrana (lib/watermark.ts = geometria testata)
-    └── cv/                  curriculum (lib/layout.ts = impaginazione A4, lib/docx.ts = Word)
+    ├── cv/                  curriculum (lib/layout.ts = impaginazione A4, lib/docx.ts = Word)
+    └── fatture-mediche/     fatture mediche (lib/calc.ts = franchigia e 10 %, testati)
 ```
 
 ## Contribuire

@@ -52,6 +52,7 @@ const PAGES = [
   { name: 'pdf', html: 'pdf/index.html', url: 'pdf/' },
   { name: 'filigrana', html: 'filigrana/index.html', url: 'filigrana/' },
   { name: 'cv', html: 'cv/index.html', url: 'cv/' },
+  { name: 'fatture-mediche', html: 'fatture-mediche/index.html', url: 'fatture-mediche/' },
 ]
 
 /** Lists every file under public/ (copied as-is to dist/). */

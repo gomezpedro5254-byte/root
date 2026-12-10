@@ -19,6 +19,7 @@ Le app root/ sono **siti statici senza backend**. Non esistono server, database 
 | root / scanner e root / filigrana usano la fotocamera del telefono tramite il selettore di file del sistema (`capture`): la pagina non riceve mai accesso diretto alla fotocamera (`Permissions-Policy: camera=()` resta attivo) | `src/apps/scanner/`, `src/apps/filigrana/` |
 | Scansioni, PDF e documenti d’identità aperti restano solo in memoria (mai salvati in `localStorage`) e spariscono chiudendo la scheda | `src/apps/scanner/`, `src/apps/pdf/`, `src/apps/filigrana/` |
 | root / filigrana esporta sempre un’immagine nuova: le zone coperte non sono livelli rimovibili e i metadati EXIF (GPS) dell’originale non vengono copiati | `src/apps/filigrana/FiligranaApp.tsx` |
+| root / fatture-mediche salva fatture e persone in `localStorage` e gli allegati (foto/PDF, max 15 MB) in IndexedDB di questo browser; il CSV esportato neutralizza le formule (`=`, `+`, `-`, `@`) | `src/apps/fatture-mediche/` |
 | root / cv salva il CV (foto inclusa, max 400 KB, solo JPEG validato) solo in `localStorage` di questo browser | `src/apps/cv/store.ts` |
 
 **Limite noto:** GitHub Pages non permette header personalizzati, quindi lì `frame-ancestors` non si applica (la CSP via `<meta>` sì). Per la massima protezione usa Cloudflare Pages.
