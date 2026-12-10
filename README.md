@@ -8,6 +8,8 @@
 |---|---|---|
 | **root / qr-bill** | Preventivi e fatture con Swiss QR-Bill | [/qr-bill/](https://root-local.github.io/qr-bill/) |
 | **root / lettere-ch** | Lettere formali svizzere (disdette, affitto, reclami, richieste) in IT / DE / FR / EN | [/lettere/](https://root-local.github.io/lettere/) |
+| **root / scanner** | Scanner di documenti con la fotocamera: bordi automatici, raddrizzamento, filtri, PDF | [/scanner/](https://root-local.github.io/scanner/) |
+| **root / pdf** | Unire, riordinare, ruotare, separare, firmare e comprimere PDF senza caricarli | [/pdf/](https://root-local.github.io/pdf/) |
 
 **Giochi per bambini** — senza pubblicità, senza account, senza raccolta di dati:
 
@@ -52,6 +54,21 @@ Ogni strumento si installa da solo (pulsante *Installa app*) e funziona anche of
 - Impaginazione svizzera: indirizzo nella finestra della busta (C5/C6), luogo e data, oggetto in grassetto, spazio per la firma, allegati, dicitura *Raccomandata*.
 - Segnala i campi `[tra parentesi quadre]` ancora da completare.
 - Stampa A4, PDF vettoriale e **Word (.docx)** modificabile, generati nel browser senza librerie esterne.
+
+## root / scanner — cosa fa
+
+- Foto dal telefono (fotocamera di sistema, la pagina non accede mai alla fotocamera) o immagini dalla galleria.
+- Trova i bordi del foglio, raddrizza la prospettiva, filtri *Migliorato* (toglie le ombre), *Grigi*, *Bianco e nero* (soglia locale).
+- Angoli regolabili a mano, rotazione, più pagine, PDF A4 o JPG.
+- Le scansioni restano solo in memoria: chiudendo la scheda spariscono.
+
+## root / pdf — cosa fa
+
+- Apre PDF e immagini, mostra le pagine (anteprime con Mozilla pdf.js, senza rete).
+- Unire, riordinare (trascinando o con le frecce), ruotare, eliminare, estrarre, una pagina per file (ZIP).
+- Firma disegnata, data e testo su qualsiasi pagina, anche ruotata.
+- Compressione per scansioni e PDF con foto (se non riduce, non tocca il file).
+- I PDF protetti da password vengono segnalati, non aperti.
 
 ## Avvio rapido
 
@@ -105,7 +122,9 @@ src/
 ├── hub/                     home page
 └── apps/
     ├── qr-bill/             fatture e preventivi (lib/ = logica pura testata)
-    └── lettere-ch/          lettere formali (templates.ts, lib/letter.ts)
+    ├── lettere-ch/          lettere formali (templates.ts, lib/letter.ts)
+    ├── scanner/             scanner (lib/image.ts = visione e filtri, testati)
+    └── pdf/                 strumenti PDF (lib/ops.ts = pdf-lib, lib/raster.ts = pdf.js)
 ```
 
 ## Contribuire

@@ -60,6 +60,30 @@ export const ROOT_APPS: RootApp[] = [
     },
   },
   {
+    slug: 'scanner',
+    status: 'available',
+    path: 'scanner/',
+    description: {
+      it: 'Scansiona documenti con la fotocamera e crea PDF, senza caricarli da nessuna parte',
+      de: 'Dokumente mit der Kamera scannen und PDFs erstellen, ohne sie hochzuladen',
+      fr: 'Scanne des documents avec l’appareil photo et crée des PDF, sans les envoyer nulle part',
+      es: 'Escanea documentos con la cámara y arma PDF, sin subirlos a ningún lado',
+      en: 'Scan documents with your camera and make PDFs, without uploading them anywhere',
+    },
+  },
+  {
+    slug: 'pdf',
+    status: 'available',
+    path: 'pdf/',
+    description: {
+      it: 'Unisci, riordina, ruota, separa, firma e comprimi PDF senza caricarli',
+      de: 'PDFs zusammenfügen, sortieren, drehen, aufteilen, unterschreiben und komprimieren, ohne Upload',
+      fr: 'Fusionne, réordonne, pivote, sépare, signe et compresse des PDF sans les envoyer',
+      es: 'Une, ordena, rota, separa, firma y comprime PDF sin subirlos',
+      en: 'Merge, reorder, rotate, split, sign and compress PDFs without uploading them',
+    },
+  },
+  {
     slug: 'puzlemagico',
     name: 'Mundo Mágico',
     kind: 'game',

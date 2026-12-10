@@ -48,6 +48,8 @@ const PAGES = [
   { name: 'home', html: 'index.html', url: './' },
   { name: 'qr-bill', html: 'qr-bill/index.html', url: 'qr-bill/' },
   { name: 'lettere', html: 'lettere/index.html', url: 'lettere/' },
+  { name: 'scanner', html: 'scanner/index.html', url: 'scanner/' },
+  { name: 'pdf', html: 'pdf/index.html', url: 'pdf/' },
 ]
 
 /** Lists every file under public/ (copied as-is to dist/). */
@@ -104,6 +106,11 @@ export default defineConfig({
     modulePreload: { polyfill: false },
     rolldownOptions: {
       input: Object.fromEntries(PAGES.map((p) => [p.name, fileURLToPath(new URL(p.html, import.meta.url))])),
+      output: {
+        // Mozilla pdf.js gets its own clearly named chunk: the CI network guard
+        // skips only this vendor file (see SECURITY.md); the CSP still applies.
+        advancedChunks: { groups: [{ name: 'vendor-pdfjs', test: /node_modules[\/]pdfjs-dist/ }] },
+      },
     },
   },
   test: {

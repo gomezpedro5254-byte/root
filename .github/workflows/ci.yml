@@ -22,9 +22,5 @@ jobs:
       - run: npm audit --omit=dev --audit-level=moderate
       - run: npm test
       - run: npm run build
-      - name: No network calls in the bundle
-        run: |
-          if grep -RInE "fetch\(|XMLHttpRequest|sendBeacon|new WebSocket|EventSource\(" dist/assets/*.js; then
-            echo "::error::A network API appeared in the bundle. root/ apps must stay 100% local."
-            exit 1
-          fi
+      - name: No network calls in the bundle, CSP on every page
+        run: node scripts/check-no-network.mjs

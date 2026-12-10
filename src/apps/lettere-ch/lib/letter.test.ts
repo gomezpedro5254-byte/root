@@ -67,7 +67,8 @@ describe('lettere-ch', () => {
 
 describe('Word export', () => {
   it('produces a valid .docx zip with the letter text', async () => {
-    const { renderDocx, crc32 } = await import('@root/docx')
+    const { renderDocx } = await import('@root/docx')
+    const { crc32 } = await import('@root/zip')
     const { letterToDocx } = await import('./letter')
     expect(crc32(new TextEncoder().encode('123456789'))).toBe(0xcbf43926)
     const l = { ...newLetter('fr', 'complaint', sender), registered: true, enclosures: 'Copie <reçu> & photos' }
