@@ -37,6 +37,8 @@ export interface Cv {
   photo: string
   summary: string
   experience: CvEntry[]
+  /** Side projects, open source, thesis… `org` = technologies, `place` = link. */
+  projects: CvEntry[]
   education: CvEntry[]
   skills: string
   languages: CvLanguage[]

@@ -86,9 +86,9 @@ function heading(f: Flow, label: string, accent: boolean, lang: Cv['lang'], size
 
 const isEmptyEntry = (e: CvEntry) => !e.title.trim() && !e.org.trim() && !e.text.trim() && !e.from.trim() && !e.to.trim()
 
-function entry(f: Flow, e: CvEntry, cv: Cv, dateColumn: boolean) {
+function entry(f: Flow, e: CvEntry, cv: Cv, dateColumn: boolean, sep: string) {
   const when = period(e.from, e.to, cv.lang)
-  const where = [e.org.trim(), e.place.trim()].filter(Boolean).join(', ')
+  const where = [e.org.trim(), e.place.trim()].filter(Boolean).join(sep)
   f.ensure(lh(10.5) + lh(10))
   if (dateColumn) {
     const DATE_W = 34
@@ -115,11 +115,11 @@ function entry(f: Flow, e: CvEntry, cv: Cv, dateColumn: boolean) {
   f.gap(3.2)
 }
 
-function entries(f: Flow, label: string, list: CvEntry[], cv: Cv, dateColumn: boolean) {
+function entries(f: Flow, label: string, list: CvEntry[], cv: Cv, dateColumn: boolean, sep = ', ') {
   const items = list.filter((e) => !isEmptyEntry(e))
   if (items.length === 0) return
   heading(f, label, cv.accent, cv.lang)
-  for (const e of items) entry(f, e, cv, dateColumn)
+  for (const e of items) entry(f, e, cv, dateColumn, sep)
   f.gap(-3.2)
 }
 
@@ -159,6 +159,7 @@ function classic(cv: Cv): Page[] {
     f.para(cv.summary, 10)
   }
   entries(f, t.experience, cv.experience, cv, true)
+  entries(f, t.projects, cv.projects, cv, true, '  ·  ')
   entries(f, t.education, cv.education, cv, true)
   const skills = splitSkills(cv.skills)
   if (skills.length) {
@@ -229,6 +230,7 @@ function sidebar(cv: Cv): Page[] {
     main.para(cv.summary, 10)
   }
   entries(main, t.experience, cv.experience, cv, false)
+  entries(main, t.projects, cv.projects, cv, false, '  ·  ')
   entries(main, t.education, cv.education, cv, false)
   if (cv.extra.trim()) {
     heading(main, t.extra, cv.accent, cv.lang)

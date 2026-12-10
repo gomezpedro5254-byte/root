@@ -68,7 +68,7 @@ function RowTools({ t, i, n, onMove, onRemove }: { t: T; i: number; n: number; o
   )
 }
 
-function EntryList({ t, items, onChange, kind }: { t: T; items: CvEntry[]; onChange: (v: CvEntry[]) => void; kind: 'job' | 'school' }) {
+function EntryList({ t, items, onChange, kind }: { t: T; items: CvEntry[]; onChange: (v: CvEntry[]) => void; kind: 'job' | 'school' | 'project' }) {
   const set = (id: string, patch: Partial<CvEntry>) => onChange(items.map((e) => (e.id === id ? { ...e, ...patch } : e)))
   return (
     <div className="flex flex-col gap-4">
@@ -79,17 +79,17 @@ function EntryList({ t, items, onChange, kind }: { t: T; items: CvEntry[]; onCha
             <RowTools t={t} i={i} n={items.length} onMove={(d) => onChange(move(items, i, d))} onRemove={() => onChange(items.filter((x) => x.id !== e.id))} />
           </div>
           <div className="grid grid-cols-6 gap-3">
-            <TextInput className="col-span-6" label={kind === 'job' ? t.jobTitle : t.degree} value={e.title} maxLength={160} onChange={(title) => set(e.id, { title })} />
-            <TextInput className="col-span-6 sm:col-span-4" label={kind === 'job' ? t.employer : t.school} value={e.org} maxLength={160} onChange={(org) => set(e.id, { org })} />
-            <TextInput className="col-span-6 sm:col-span-2" label={t.place} value={e.place} maxLength={80} onChange={(place) => set(e.id, { place })} />
+            <TextInput className="col-span-6" label={kind === 'job' ? t.jobTitle : kind === 'project' ? t.projectName : t.degree} value={e.title} maxLength={160} onChange={(title) => set(e.id, { title })} />
+            <TextInput className="col-span-6 sm:col-span-4" label={kind === 'job' ? t.employer : kind === 'project' ? t.projectTech : t.school} value={e.org} maxLength={160} onChange={(org) => set(e.id, { org })} />
+            <TextInput className="col-span-6 sm:col-span-2" label={kind === 'project' ? t.projectLink : t.place} value={e.place} maxLength={160} onChange={(place) => set(e.id, { place })} />
             <TextInput className="col-span-3" label={t.from} value={e.from} maxLength={20} placeholder="2021" onChange={(from) => set(e.id, { from })} />
             <TextInput className="col-span-3" label={t.to} value={e.to} maxLength={20} placeholder={t.toHint} onChange={(to) => set(e.id, { to })} />
-            <TextArea className="col-span-6" label={t.tasks} hint={t.tasksHint} rows={3} maxLength={4000} value={e.text} onChange={(text) => set(e.id, { text })} />
+            <TextArea className="col-span-6" label={kind === 'project' ? t.projectText : t.tasks} hint={t.tasksHint} rows={3} maxLength={4000} value={e.text} onChange={(text) => set(e.id, { text })} />
           </div>
         </div>
       ))}
       <div>
-        <Button onClick={() => onChange([...items, newEntry()])}>{kind === 'job' ? t.addJob : t.addSchool}</Button>
+        <Button onClick={() => onChange([...items, newEntry()])}>{kind === 'job' ? t.addJob : kind === 'project' ? t.addProject : t.addSchool}</Button>
       </div>
     </div>
   )
@@ -110,6 +110,7 @@ function sampleCv(t: T, cv: Cv): Cv {
     personal: s.personal,
     summary: s.summary,
     experience: s.jobs.map(entry),
+    projects: s.projects.map(entry),
     education: s.schools.map(entry),
     skills: s.skills,
     languages: s.languages.map(([name, level]): CvLanguage => ({ id: crypto.randomUUID(), name, level })),
@@ -250,15 +251,20 @@ export function CvApp() {
             <EntryList t={t} kind="job" items={cv.experience} onChange={(experience) => set({ experience })} />
           </Section>
 
-          <Section index="05" title={t.education}>
+          <Section index="05" title={t.projects}>
+            <p className="mb-3 text-xs text-muted">{t.projectsHint}</p>
+            <EntryList t={t} kind="project" items={cv.projects} onChange={(projects) => set({ projects })} />
+          </Section>
+
+          <Section index="06" title={t.education}>
             <EntryList t={t} kind="school" items={cv.education} onChange={(education) => set({ education })} />
           </Section>
 
-          <Section index="06" title={t.skills}>
+          <Section index="07" title={t.skills}>
             <TextArea label={t.skills} hint={t.skillsHint} rows={3} maxLength={2000} value={cv.skills} onChange={(skills) => set({ skills })} />
           </Section>
 
-          <Section index="07" title={t.languages}>
+          <Section index="08" title={t.languages}>
             <div className="flex flex-col gap-2">
               {cv.languages.map((l, i) => (
                 <div key={l.id} className="grid grid-cols-[1fr_1fr_auto] items-end gap-3">
@@ -273,7 +279,7 @@ export function CvApp() {
             </div>
           </Section>
 
-          <Section index="08" title={t.extra}>
+          <Section index="09" title={t.extra}>
             <TextArea label={t.extra} hint={t.extraHint} rows={3} maxLength={3000} value={cv.extra} onChange={(extra) => set({ extra })} />
           </Section>
 

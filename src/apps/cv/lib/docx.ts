@@ -27,12 +27,12 @@ export function cvToDocx(cv: Cv): DocxParagraph[] {
     heading(t.profile)
     out.push({ runs: [{ text: cv.summary.trim() }] })
   }
-  const section = (label: string, list: CvEntry[]) => {
+  const section = (label: string, list: CvEntry[], sep = ', ') => {
     const items = list.filter((e) => e.title.trim() || e.org.trim() || e.text.trim())
     if (!items.length) return
     heading(label)
     items.forEach((e, i) => {
-      const where = [e.org.trim(), e.place.trim()].filter(Boolean).join(', ')
+      const where = [e.org.trim(), e.place.trim()].filter(Boolean).join(sep)
       out.push({ runs: [{ text: e.title.trim(), bold: true }], beforePt: i ? 8 : 0 })
       const meta = [where, period(e.from, e.to, cv.lang)].filter(Boolean).join('  ·  ')
       if (meta) out.push({ runs: [{ text: meta, size: 9.5, color: '6B6B6B' }] })
@@ -40,6 +40,7 @@ export function cvToDocx(cv: Cv): DocxParagraph[] {
     })
   }
   section(t.experience, cv.experience)
+  section(t.projects, cv.projects, '  ·  ')
   section(t.education, cv.education)
   const skills = splitSkills(cv.skills)
   if (skills.length) {

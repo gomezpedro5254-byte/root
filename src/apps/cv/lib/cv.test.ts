@@ -49,6 +49,17 @@ describe('root / cv', () => {
     expect(layoutCv(sample({ template: 'sidebar' }))[0]!.ops[0]).toMatchObject({ t: 'rect', fill: 'band' })
   })
 
+  it('adds a projects section with technologies and link', () => {
+    const proj = [{ id: 'p', title: 'root/', org: 'React, TypeScript', place: 'github.com/root-local', from: '', to: '2026', text: 'Strumenti locali' }]
+    for (const template of ['classic', 'sidebar'] as const) {
+      const t = texts(sample({ template, projects: proj }))
+      expect(t).toContain('PROGETTI')
+      expect(t.some((s) => s.includes('React, TypeScript · github.com/root-local'))).toBe(true)
+    }
+    expect(texts(sample())).not.toContain('PROGETTI')
+    expect(cvToDocx(sample({ projects: proj })).some((p) => p.runs.some((r) => r.text === 'PROGETTI'))).toBe(true)
+  })
+
   it('skips empty sections and keeps an empty CV on one page', () => {
     const pages = layoutCv(emptyCv('it'))
     expect(pages).toHaveLength(1)

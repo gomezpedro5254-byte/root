@@ -8,6 +8,7 @@ interface Sample {
   summary: string
   jobs: Array<[title: string, org: string, place: string, from: string, to: string, text: string]>
   schools: Array<[title: string, org: string, place: string, from: string, to: string, text: string]>
+  projects: Array<[title: string, org: string, place: string, from: string, to: string, text: string]>
   skills: string
   languages: Array<[string, string]>
   extra: string
@@ -62,6 +63,13 @@ const it = {
   tasksHint: 'Un punto per riga.',
   addJob: '+ Aggiungi esperienza',
   addSchool: '+ Aggiungi formazione',
+  projects: 'Progetti',
+  projectsHint: 'Progetti personali, open source, tesi, app pubblicate… Utile soprattutto in informatica e design.',
+  projectName: 'Nome del progetto',
+  projectTech: 'Tecnologie o strumenti',
+  projectLink: 'Link (facoltativo)',
+  projectText: 'Cosa hai fatto',
+  addProject: '+ Aggiungi progetto',
   moveUp: 'Sposta su',
   moveDown: 'Sposta giù',
   remove: 'Elimina',
@@ -102,6 +110,7 @@ const it = {
       ['Impiegata di commercio', 'Studio Fiduciario Esempio', 'Bellinzona', '2018', '2021', 'Chiusure mensili per PMI\nCorrispondenza con clienti in italiano e tedesco'],
     ],
     schools: [['Attestato federale di capacità (AFC), impiegata di commercio', 'Scuola professionale commerciale', 'Bellinzona', '2015', '2018', '']],
+    projects: [['Automazione dei solleciti', 'Excel, VBA', '', '', '2023', 'Macro che prepara i solleciti in 3 lingue\nLavoro ridotto da 2 giorni a 2 ore al mese']],
     skills: 'Contabilità, Gestione salari, Excel avanzato, Abacus, Fatture QR',
     languages: [
       ['Italiano', 'madrelingua'],
@@ -164,6 +173,13 @@ const de: Strings = {
   tasksHint: 'Ein Punkt pro Zeile.',
   addJob: '+ Erfahrung hinzufügen',
   addSchool: '+ Ausbildung hinzufügen',
+  projects: 'Projekte',
+  projectsHint: 'Eigene Projekte, Open Source, Abschlussarbeiten, veröffentlichte Apps… Besonders nützlich in Informatik und Design.',
+  projectName: 'Projektname',
+  projectTech: 'Technologien oder Tools',
+  projectLink: 'Link (optional)',
+  projectText: 'Was du gemacht hast',
+  addProject: '+ Projekt hinzufügen',
   moveUp: 'Nach oben',
   moveDown: 'Nach unten',
   remove: 'Löschen',
@@ -204,6 +220,7 @@ const de: Strings = {
       ['Kauffrau', 'Treuhand Beispiel GmbH', 'Winterthur', '2018', '2021', 'Monatsabschlüsse für KMU\nKorrespondenz mit Kunden auf Deutsch und Italienisch'],
     ],
     schools: [['Eidgenössisches Fähigkeitszeugnis (EFZ) Kauffrau', 'KV Berufsfachschule', 'Winterthur', '2015', '2018', '']],
+    projects: [['Automatisierung des Mahnwesens', 'Excel, VBA', '', '', '2023', 'Makro, das Mahnungen in 3 Sprachen vorbereitet\nAufwand von 2 Tagen auf 2 Stunden pro Monat gesenkt']],
     skills: 'Buchhaltung, Lohnwesen, Excel fortgeschritten, Abacus, QR-Rechnung',
     languages: [
       ['Deutsch', 'Muttersprache'],
@@ -264,6 +281,13 @@ const fr: Strings = {
   tasksHint: 'Un point par ligne.',
   addJob: '+ Ajouter une expérience',
   addSchool: '+ Ajouter une formation',
+  projects: 'Projets',
+  projectsHint: 'Projets personnels, open source, travail de diplôme, apps publiées… Utile surtout en informatique et design.',
+  projectName: 'Nom du projet',
+  projectTech: 'Technologies ou outils',
+  projectLink: 'Lien (facultatif)',
+  projectText: 'Ce que tu as fait',
+  addProject: '+ Ajouter un projet',
   moveUp: 'Monter',
   moveDown: 'Descendre',
   remove: 'Supprimer',
@@ -304,6 +328,7 @@ const fr: Strings = {
       ['Employée de commerce', 'Fiduciaire Exemple Sàrl', 'Morges', '2018', '2021', 'Bouclements mensuels pour PME\nCorrespondance clients en français et allemand'],
     ],
     schools: [['Certificat fédéral de capacité (CFC) d’employée de commerce', 'École professionnelle commerciale', 'Lausanne', '2015', '2018', '']],
+    projects: [['Automatisation des rappels', 'Excel, VBA', '', '', '2023', 'Macro qui prépare les rappels en 3 langues\nTravail réduit de 2 jours à 2 heures par mois']],
     skills: 'Comptabilité, Salaires, Excel avancé, Abacus, Facture QR',
     languages: [
       ['Français', 'langue maternelle'],
@@ -364,6 +389,13 @@ const en: Strings = {
   tasksHint: 'One point per line.',
   addJob: '+ Add experience',
   addSchool: '+ Add education',
+  projects: 'Projects',
+  projectsHint: 'Personal projects, open source, thesis, published apps… Especially useful in IT and design.',
+  projectName: 'Project name',
+  projectTech: 'Technologies or tools',
+  projectLink: 'Link (optional)',
+  projectText: 'What you did',
+  addProject: '+ Add project',
   moveUp: 'Move up',
   moveDown: 'Move down',
   remove: 'Delete',
@@ -404,6 +436,7 @@ const en: Strings = {
       ['Commercial employee', 'Example Trust Ltd', 'Nyon', '2018', '2021', 'Monthly closings for small businesses\nClient correspondence in English and French'],
     ],
     schools: [['Federal VET Diploma, commercial employee', 'Commercial vocational school', 'Geneva', '2015', '2018', '']],
+    projects: [['Payment reminder automation', 'Excel, VBA', '', '', '2023', 'Macro that prepares reminders in 3 languages\nCut the work from 2 days to 2 hours a month']],
     skills: 'Accounting, Payroll, Advanced Excel, Abacus, QR invoices',
     languages: [
       ['English', 'native'],
@@ -464,6 +497,13 @@ const es: Strings = {
   tasksHint: 'Un punto por línea.',
   addJob: '+ Agregar experiencia',
   addSchool: '+ Agregar formación',
+  projects: 'Proyectos',
+  projectsHint: 'Proyectos personales, open source, tesis, apps publicadas… Sirve sobre todo en informática y diseño.',
+  projectName: 'Nombre del proyecto',
+  projectTech: 'Tecnologías o herramientas',
+  projectLink: 'Link (opcional)',
+  projectText: 'Qué hiciste',
+  addProject: '+ Agregar proyecto',
   moveUp: 'Subir',
   moveDown: 'Bajar',
   remove: 'Borrar',
@@ -504,6 +544,7 @@ const es: Strings = {
       ['Empleada administrativa', 'Estudio Contable Ejemplo', 'Bellinzona', '2018', '2021', 'Cierres mensuales para pymes\nCorrespondencia con clientes en español e italiano'],
     ],
     schools: [['Formación profesional comercial (AFC)', 'Escuela profesional comercial', 'Bellinzona', '2015', '2018', '']],
+    projects: [['Automatización de reclamos de cobro', 'Excel, VBA', '', '', '2023', 'Macro que prepara los reclamos en 3 idiomas\nBajó el trabajo de 2 días a 2 horas por mes']],
     skills: 'Contabilidad, Sueldos, Excel avanzado, Abacus, Factura QR',
     languages: [
       ['Español', 'nativo'],
