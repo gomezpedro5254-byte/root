@@ -57,6 +57,7 @@ const PAGES = [
   { name: 'cuaderno', html: 'cuaderno/index.html', url: 'cuaderno/' },
   { name: 'agenda', html: 'agenda/index.html', url: 'agenda/' },
   { name: 'scadenze', html: 'scadenze/index.html', url: 'scadenze/' },
+  { name: 'spese', html: 'spese/index.html', url: 'spese/' },
 ]
 
 /**

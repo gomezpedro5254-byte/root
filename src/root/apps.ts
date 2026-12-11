@@ -172,13 +172,14 @@ export const ROOT_APPS: RootApp[] = [
   },
   {
     slug: 'spese',
-    status: 'planned',
+    status: 'available',
+    path: 'spese/',
     description: {
-      it: 'Controllo delle spese personali e di casa',
-      de: 'Persönliche und Haushaltsausgaben im Griff',
-      fr: 'Suivi des dépenses personnelles et du ménage',
-      es: 'Control de gastos personales y del hogar',
-      en: 'Personal and household expense tracking',
+      it: 'Le spese di casa: l’estratto conto della banca letto nel browser, categorie automatiche, budget e confronto tra i mesi',
+      de: 'Die Haushaltsausgaben: Kontoauszug der Bank im Browser gelesen, automatische Kategorien, Budgets und Monatsvergleich',
+      fr: 'Les dépenses du ménage : relevé bancaire lu dans le navigateur, catégories automatiques, budgets et comparaison des mois',
+      es: 'Los gastos de la casa: el extracto del banco leído en el navegador, categorías automáticas, presupuestos y comparación entre meses',
+      en: 'Household spending: your bank statement read in the browser, automatic categories, budgets and month-by-month comparison',
     },
   },
 ]

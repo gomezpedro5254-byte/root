@@ -1,0 +1,37 @@
+{
+  "id": "./",
+  "name": "root / spese",
+  "short_name": "spese",
+  "description": "Le spese di casa dall’estratto conto, con categorie e budget, 100% nel browser. Nessun cloud, nessun account.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAFAFA",
+  "theme_color": "#FAFAFA",
+  "categories": [
+    "productivity",
+    "utilities",
+    "finance"
+  ],
+  "icons": [
+    {
+      "src": "../icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -16,6 +16,7 @@
 | **root / cuaderno** | Il quaderno del locale: cassa, spese e fatture (anche da foto o PDF), scorte, fornitori, costi dei prodotti e rapporti | [/cuaderno/](https://root-local.github.io/cuaderno/) |
 | **root / agenda** | L’agenda di chi accudisce bambini: giornata, avvisi, note scritte a mano o foto di fogli, ore e incassi in CHF calcolati dall’agenda | [/agenda/](https://root-local.github.io/agenda/) |
 | **root / scadenze** | Contratti e termini di disdetta (cassa malati, assicurazioni, affitto, telefono, abbonamenti): avvisi nel calendario e lettera di disdetta pronta in root / lettere-ch | [/scadenze/](https://root-local.github.io/scadenze/) |
+| **root / spese** | Le spese di casa: estratto conto della banca (camt.053 o CSV) letto nel browser, categorie automatiche, budget mensile e confronto tra i mesi | [/spese/](https://root-local.github.io/spese/) |
 
 **Giochi per bambini** — senza pubblicità, senza account, senza raccolta di dati:
 
