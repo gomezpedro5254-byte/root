@@ -56,6 +56,7 @@ const PAGES = [
   { name: 'fatture-mediche', html: 'fatture-mediche/index.html', url: 'fatture-mediche/' },
   { name: 'cuaderno', html: 'cuaderno/index.html', url: 'cuaderno/' },
   { name: 'agenda', html: 'agenda/index.html', url: 'agenda/' },
+  { name: 'scadenze', html: 'scadenze/index.html', url: 'scadenze/' },
 ]
 
 /**

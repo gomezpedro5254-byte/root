@@ -159,6 +159,18 @@ export const ROOT_APPS: RootApp[] = [
     },
   },
   {
+    slug: 'scadenze',
+    status: 'available',
+    path: 'scadenze/',
+    description: {
+      it: 'Contratti e termini di disdetta: cassa malati, assicurazioni, affitto, telefono e abbonamenti, con avvisi nel calendario e lettera pronta',
+      de: 'Verträge und Kündigungsfristen: Krankenkasse, Versicherungen, Miete, Telefon und Abos, mit Kalender-Erinnerung und fertigem Kündigungsbrief',
+      fr: 'Contrats et délais de résiliation : caisse maladie, assurances, loyer, téléphone et abonnements, avec rappels dans le calendrier et lettre prête',
+      es: 'Contratos y plazos para darlos de baja: caja de salud, seguros, alquiler, teléfono y suscripciones, con avisos en el calendario y la carta lista',
+      en: 'Contracts and cancellation deadlines: health insurance, insurance, rent, phone and subscriptions, with calendar reminders and a ready letter',
+    },
+  },
+  {
     slug: 'spese',
     status: 'planned',
     description: {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { layoutLetter, longDate } from './letter'
 import { countPlaceholders, getTemplate } from '../templates'
-import { applyTemplate, EMPTY_PERSON, newLetter, parseBackup, switchLanguage } from '../store'
+import { applyTemplate, EMPTY_PERSON, HANDOFF_FORMAT, letterFromHandoff, newLetter, parseBackup, switchLanguage } from '../store'
 import { renderPdf } from '@root/a4/pdf'
 import { LETTER_LANGS, TEMPLATE_IDS } from '../types'
 
@@ -79,5 +79,38 @@ describe('Word export', () => {
     expect(text).toContain('RECOMMANDÉ')
     expect(text).toContain('Copie &lt;reçu&gt; &amp; photos')
     expect(text).toContain('Laura Fontana')
+  })
+})
+
+describe('lettere-ch: letter prepared by root / scadenze', () => {
+  const now = 1_800_000_000_000
+  const h = (over: Record<string, unknown> = {}) => ({
+    format: HANDOFF_FORMAT, v: 1, ts: now - 1000, templateId: 'cancel-contract', lang: 'de',
+    recipient: { name: 'Swisscom AG', postalCode: '3050', town: 'Bern' }, number: 'K-123', holder: 'Ana Rossi', ends: '2027-02-28', ...over,
+  })
+  it('fills number, holder and end date in the template', () => {
+    const l = letterFromHandoff(h(), { ...EMPTY_PERSON, name: 'Ana' }, now)!
+    expect(l.templateId).toBe('cancel-contract')
+    expect(l.lang).toBe('de')
+    expect(l.subject).toBe('Kündigung des Vertrags Nr. K-123')
+    expect(l.body).toContain('lautend auf Ana Rossi')
+    expect(l.body).toContain('per 28.02.2027')
+    expect(l.recipient.town).toBe('Bern')
+  })
+  it('leaves placeholders when a value is missing and uses the sender name', () => {
+    const l = letterFromHandoff(h({ lang: 'it', number: '', holder: '' }), { ...EMPTY_PERSON, name: 'Ana' }, now)!
+    expect(l.subject).toContain('[numero contratto]')
+    expect(l.body).toContain('intestato a Ana')
+  })
+  it('rent letters keep the address placeholder and are registered', () => {
+    const l = letterFromHandoff(h({ templateId: 'cancel-rent', lang: 'it' }), EMPTY_PERSON, now)!
+    expect(l.registered).toBe(true)
+    expect(l.body).toContain('del 28.02.2027')
+    expect(l.subject).toContain('[indirizzo dell’appartamento]')
+  })
+  it('ignores other formats and stale hand-offs', () => {
+    expect(letterFromHandoff(h({ format: 'x' }), EMPTY_PERSON, now)).toBeNull()
+    expect(letterFromHandoff(h({ ts: now - 16 * 60_000 }), EMPTY_PERSON, now)).toBeNull()
+    expect(letterFromHandoff(undefined, EMPTY_PERSON, now)).toBeNull()
   })
 })

@@ -8,8 +8,11 @@ import { LETTER_LANGS, TEMPLATE_IDS, type Letter, type LetterLang, type Person, 
 /** State + local persistence for root / lettere-ch. */
 
 const APP = 'lettere'
-const K = { sender: storageKey(APP, 'sender'), draft: storageKey(APP, 'draft') }
+const K = { sender: storageKey(APP, 'sender'), draft: storageKey(APP, 'draft'), handoff: storageKey(APP, 'handoff') }
 export const BACKUP_FORMAT = 'root/lettere backup'
+/** A letter prepared by another root/ tool (root / scadenze), see letterFromHandoff. */
+export const HANDOFF_FORMAT = 'root/lettere handoff'
+const HANDOFF_MAX_AGE = 15 * 60_000
 
 export const EMPTY_PERSON: Person = { name: '', line2: '', street: '', buildingNumber: '', postalCode: '', town: '', country: 'CH' }
 
@@ -104,12 +107,61 @@ export function parseBackup(v: unknown): { sender: Person; letter: Letter } | nu
   return { sender: parsePerson(v.sender), letter: parseLetter(v.letter) ?? newLetter() }
 }
 
+// ---------------------------------------------------------------- hand-off
+
+/** Placeholders of the cancellation templates that another tool can fill in. */
+const FILL: Record<LetterLang, { number: string; name: string; date: string }> = {
+  it: { number: '[numero contratto]', name: '[nome]', date: '[data]' },
+  de: { number: '[Vertragsnummer]', name: '[Name]', date: '[Datum]' },
+  fr: { number: '[numéro de contrat]', name: '[nom]', date: '[date]' },
+  en: { number: '[contract number]', name: '[name]', date: '[date]' },
+}
+
+/**
+ * Builds a new cancellation letter from what root / scadenze left in localStorage:
+ * recipient, contract number, holder and end date. Validated like any import;
+ * stale hand-offs (older than 15 minutes) are ignored.
+ */
+export function letterFromHandoff(v: unknown, sender: Person, now = Date.now()): Letter | null {
+  if (!isRecord(v) || v.format !== HANDOFF_FORMAT || typeof v.ts !== 'number' || now - v.ts > HANDOFF_MAX_AGE || v.ts > now + 60_000) return null
+  const templateId = oneOf(v.templateId, ['cancel-contract', 'cancel-rent'] as const, 'cancel-contract')
+  const lang = oneOf(v.lang, LETTER_LANGS, 'it')
+  const base = newLetter(lang, templateId, sender)
+  const ph = FILL[lang]
+  const ends = str(v.ends, 10)
+  const values: [string, string][] = [
+    [ph.number, str(v.number, 60).trim()],
+    [ph.name, str(v.holder, 70).trim() || sender.name.trim()],
+    [ph.date, /^\d{4}-\d{2}-\d{2}$/.test(ends) ? ends.split('-').reverse().join('.') : ''],
+  ]
+  const fill = (text: string) => values.reduce((out, [key, val]) => (val ? out.split(key).join(val) : out), text)
+  return { ...base, recipient: parsePerson(v.recipient), subject: fill(base.subject), body: fill(base.body) }
+}
+
+/** Reads the hand-off once (the page was opened with ?da=scadenze) and removes it. */
+let handoff: { taken: boolean; value: unknown } = { taken: false, value: undefined }
+function takeHandoff(): unknown {
+  if (handoff.taken) return handoff.value
+  handoff = { taken: true, value: undefined }
+  if (typeof window === 'undefined' || new URLSearchParams(window.location.search).get('da') !== 'scadenze') return undefined
+  handoff.value = readJson(K.handoff)
+  try {
+    localStorage.removeItem(K.handoff)
+  } catch {
+    /* storage disabled */
+  }
+  window.history.replaceState(null, '', window.location.pathname + window.location.hash)
+  return handoff.value
+}
+
 // ---------------------------------------------------------------- hook
 
 export function useLettereStore() {
   const [lang, setLang] = useUiLang()
   const [sender, setSender] = useState<Person>(() => parsePerson(readJson(K.sender) ?? EMPTY_PERSON))
-  const [letter, setLetter] = useState<Letter>(() => parseLetter(readJson(K.draft)) ?? newLetter())
+  const [letter, setLetter] = useState<Letter>(
+    () => letterFromHandoff(takeHandoff(), parsePerson(readJson(K.sender) ?? EMPTY_PERSON)) ?? parseLetter(readJson(K.draft)) ?? newLetter(),
+  )
 
   useEffect(() => {
     const id = setTimeout(() => writeJson(K.sender, sender), 300)
